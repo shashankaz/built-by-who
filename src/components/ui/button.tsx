@@ -7,7 +7,7 @@ const base =
 
 const variants = {
   primary:
-    "border-button-edge from-button-top via-button-mid via-45% to-button-bottom text-white shadow-button hover:brightness-125",
+    "border-button-edge from-button-top via-button-mid via-45% to-button-bottom text-white shadow-button hover:brightness-120",
   secondary:
     "border-edge from-white to-canvas text-ink shadow-button-light hover:brightness-97",
 };

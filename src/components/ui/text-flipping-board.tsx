@@ -26,13 +26,11 @@ type AccentColor = {
 };
 
 const ACCENT_COLORS: AccentColor[] = [
-  { top: "bg-red-600", bottom: "bg-red-700", text: "text-white" },
-  { top: "bg-orange-500", bottom: "bg-orange-600", text: "text-white" },
-  { top: "bg-yellow-400", bottom: "bg-yellow-500", text: "text-neutral-900" },
-  { top: "bg-green-600", bottom: "bg-green-700", text: "text-white" },
-  { top: "bg-blue-600", bottom: "bg-blue-700", text: "text-white" },
-  { top: "bg-violet-600", bottom: "bg-violet-700", text: "text-white" },
-  { top: "bg-white", bottom: "bg-neutral-100", text: "text-neutral-900" },
+  { top: "bg-ink", bottom: "bg-button-bottom", text: "text-canvas" },
+  { top: "bg-accent", bottom: "bg-accent-deep", text: "text-white" },
+  { top: "bg-band", bottom: "bg-band", text: "text-ink" },
+  { top: "bg-canvas-deep", bottom: "bg-edge", text: "text-ink" },
+  { top: "bg-white", bottom: "bg-canvas", text: "text-ink" },
 ];
 
 const CELL_TEXT_STYLE: React.CSSProperties = {
@@ -44,9 +42,9 @@ type Face = { char: string; accent: AccentColor | null };
 
 const BLANK: Face = { char: " ", accent: null };
 
-const STATIC_BG = "bg-neutral-200/80 dark:bg-neutral-900";
-const FLAP_BG = "bg-neutral-100 dark:bg-neutral-800";
-const FACE_TEXT = "text-neutral-800 dark:text-white";
+const STATIC_BG = "bg-canvas dark:bg-neutral-900";
+const FLAP_BG = "bg-field dark:bg-neutral-800";
+const FACE_TEXT = "text-ink dark:text-white";
 
 const TOP_HALF =
   "absolute inset-x-0 top-0 h-[calc(50%-0.5px)] overflow-hidden rounded-t-[3px]";
@@ -227,12 +225,12 @@ const FlapCellContent: React.FC<FlapCellProps> = ({
   const blank = toLabel(BLANK.char);
 
   return (
-    <div className="flex aspect-3/6 flex-col overflow-hidden rounded-[2px] border border-neutral-300 contain-content md:rounded-[3px] md:border-2 dark:border-black">
+    <div className="flex aspect-3/6 flex-col overflow-hidden rounded-[2px] border border-line contain-content md:rounded-[3px] md:border-2 dark:border-black">
       <div className="relative flex-1 perspective-dramatic">
         <div className="absolute inset-0 z-40 hidden flex-row items-center justify-center md:flex">
-          <div className="h-1/2 w-px rounded-tr-sm rounded-br-sm bg-neutral-300 dark:bg-black" />
-          <div className="flex h-px flex-1 bg-neutral-300 dark:bg-black" />
-          <div className="h-1/2 w-px rounded-tl-sm rounded-bl-sm bg-neutral-300 dark:bg-black" />
+          <div className="h-1/2 w-px rounded-tr-sm rounded-br-sm bg-line dark:bg-black" />
+          <div className="flex h-px flex-1 bg-line dark:bg-black" />
+          <div className="h-1/2 w-px rounded-tl-sm rounded-bl-sm bg-line dark:bg-black" />
         </div>
 
         <div ref={topRef} className={cn(TOP_HALF, STATIC_BG, FACE_TEXT)}>
@@ -288,10 +286,10 @@ const FlapCellContent: React.FC<FlapCellProps> = ({
           />
         </div>
 
-        <div className="pointer-events-none absolute inset-x-0 top-1/2 z-20 h-px -translate-y-[0.5px] bg-neutral-400/50 dark:bg-black/50" />
+        <div className="pointer-events-none absolute inset-x-0 top-1/2 z-20 h-px -translate-y-[0.5px] bg-edge/60 dark:bg-black/50" />
       </div>
 
-      <div className="h-2 w-full bg-[repeating-linear-gradient(to_bottom,currentColor_0,currentColor_1px,transparent_1px,transparent_0.15rem)] mask-t-from-50% text-neutral-400 opacity-20 md:h-4 md:bg-[repeating-linear-gradient(to_bottom,currentColor_0,currentColor_1px,transparent_1px,transparent_0.2rem)] dark:text-black dark:opacity-100" />
+      <div className="h-2 w-full bg-[repeating-linear-gradient(to_bottom,currentColor_0,currentColor_1px,transparent_1px,transparent_0.15rem)] mask-t-from-50% text-edge opacity-50 md:h-4 md:bg-[repeating-linear-gradient(to_bottom,currentColor_0,currentColor_1px,transparent_1px,transparent_0.2rem)] dark:text-black dark:opacity-100" />
     </div>
   );
 };
@@ -320,7 +318,7 @@ type ColorCellProps = { color: string };
 const ColorCellContent: React.FC<ColorCellProps> = ({ color }) => {
   return (
     <div
-      className="aspect-3/5 rounded-[3px] border-2 border-neutral-300 dark:border-black"
+      className="aspect-3/5 rounded-[3px] border-2 border-line dark:border-black"
       style={{ backgroundColor: color }}
     />
   );
@@ -447,7 +445,7 @@ export const TextFlippingBoard: React.FC<TextFlippingBoardProps> = ({
   return (
     <div
       className={cn(
-        "relative mx-auto w-full max-w-3xl rounded-xl bg-neutral-100 p-2 shadow-xl md:rounded-2xl md:p-4 dark:bg-neutral-900 dark:shadow-[0_20px_70px_-15px_rgba(0,0,0,0.6)]",
+        "relative mx-auto w-full max-w-3xl rounded-xl bg-field p-2 shadow-xl md:rounded-2xl md:p-4 dark:bg-neutral-900 dark:shadow-[0_20px_70px_-15px_rgba(0,0,0,0.6)]",
         className,
       )}
     >

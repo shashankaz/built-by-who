@@ -10,7 +10,7 @@ export const SiteShell: React.FC<SiteShellProps> = ({ children }) => {
   return (
     <EnquiryProvider>
       <ClickSpark
-        sparkColor={["#147573", "#222222"]}
+        sparkColor={["#30364f", "#56708c", "#acbac4"]}
         className="flex min-h-dvh flex-col pt-20"
         style={{ height: "auto" }}
       >

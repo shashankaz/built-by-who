@@ -102,10 +102,10 @@ const EnquirySteps = () => {
       </p>
       <div
         aria-hidden="true"
-        className="mt-3 h-1.5 overflow-hidden rounded-full bg-ink/20"
+        className="mt-3 h-1.5 overflow-hidden rounded-full bg-ink/15"
       >
         <div
-          className="h-full origin-left rounded-full bg-ink transition-transform duration-300"
+          className="h-full origin-left rounded-full bg-accent-deep transition-transform duration-300"
           style={{ transform: `scaleX(${(answers.length + 1) / stepCount})` }}
         />
       </div>
@@ -127,7 +127,7 @@ const EnquirySteps = () => {
                 <button
                   type="button"
                   onClick={() => handleChoose(option.value)}
-                  className="flex min-h-16 w-full cursor-pointer items-center rounded-xl border border-ink-soft bg-field px-5 py-3 text-left text-lg font-medium transition-colors hover:bg-ink hover:text-canvas"
+                  className="flex min-h-16 w-full cursor-pointer items-center rounded-xl border border-ink-soft bg-field px-5 py-3 text-left text-lg font-medium transition-colors hover:border-accent-deep hover:bg-accent-deep hover:text-canvas"
                 >
                   {option.label}
                 </button>
