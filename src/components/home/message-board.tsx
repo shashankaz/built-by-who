@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-import { MotionConfig, useInView, useReducedMotion } from "motion/react";
+import { useInView, useReducedMotion } from "motion/react";
 
 import { TextFlippingBoard } from "@/components/ui/text-flipping-board";
 
@@ -34,12 +34,10 @@ export const MessageBoard = () => {
     <div ref={boardRef}>
       <p className="sr-only">{boardMessages.join(" ")}</p>
       <div aria-hidden="true">
-        <MotionConfig reducedMotion="user">
-          <TextFlippingBoard
-            text={hasBeenSeen ? boardMessages[messageIndex] : ""}
-            duration={prefersReducedMotion ? 0 : undefined}
-          />
-        </MotionConfig>
+        <TextFlippingBoard
+          text={hasBeenSeen ? boardMessages[messageIndex] : ""}
+          duration={prefersReducedMotion ? 0 : undefined}
+        />
       </div>
     </div>
   );

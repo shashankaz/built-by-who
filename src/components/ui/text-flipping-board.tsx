@@ -1,9 +1,8 @@
 "use client";
 
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef } from "react";
 
 import { cn } from "cn";
-import { motion } from "motion/react";
 
 const FLAP_CHARS = " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$()-+&=;:'\"%,./?°";
 
@@ -41,6 +40,43 @@ const CELL_TEXT_STYLE: React.CSSProperties = {
   lineHeight: 1,
 };
 
+type Face = { char: string; accent: AccentColor | null };
+
+const BLANK: Face = { char: " ", accent: null };
+
+const STATIC_BG = "bg-neutral-200/80 dark:bg-neutral-900";
+const FLAP_BG = "bg-neutral-100 dark:bg-neutral-800";
+const FACE_TEXT = "text-neutral-800 dark:text-white";
+
+const TOP_HALF =
+  "absolute inset-x-0 top-0 h-[calc(50%-0.5px)] overflow-hidden rounded-t-[3px]";
+const BOTTOM_HALF =
+  "absolute inset-x-0 bottom-0 h-[calc(50%-0.5px)] overflow-hidden rounded-b-[3px]";
+const TOP_FLAP = cn(TOP_HALF, "z-10 origin-bottom backface-hidden");
+const BOTTOM_FLAP = cn(BOTTOM_HALF, "z-10 origin-top backface-hidden");
+
+const LETTER =
+  "absolute inset-x-0 flex h-[200%] items-center justify-center font-mono font-bold tracking-wide select-none";
+const SHADE = "pointer-events-none absolute inset-0";
+
+const toLabel = (char: string) => (char === " " ? "\u00A0" : char);
+
+const paint = (
+  half: HTMLElement,
+  shape: string,
+  { char, accent }: Face,
+  side: "top" | "bottom",
+  plainBg: string,
+) => {
+  half.className = cn(
+    shape,
+    accent?.[side] ?? plainBg,
+    accent?.text ?? FACE_TEXT,
+  );
+  const letter = half.firstElementChild;
+  if (letter) letter.textContent = toLabel(char);
+};
+
 type FlapCellProps = {
   target: string;
   delay: number;
@@ -54,193 +90,203 @@ const FlapCellContent: React.FC<FlapCellProps> = ({
   stepMs,
   flipDuration,
 }) => {
-  const [current, setCurrent] = useState(" ");
-  const [prev, setPrev] = useState(" ");
-  const [flipId, setFlipId] = useState(0);
-  const [accent, setAccent] = useState<AccentColor | null>(null);
-  const [prevAccent, setPrevAccent] = useState<AccentColor | null>(null);
-  const curRef = useRef(" ");
-  const tgtRef = useRef<string | null>(null);
-  const accentRef = useRef<AccentColor | null>(null);
-  const startTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const stepTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const topRef = useRef<HTMLDivElement>(null);
+  const bottomRef = useRef<HTMLDivElement>(null);
+  const sheenRef = useRef<HTMLDivElement>(null);
+  const topFlapRef = useRef<HTMLDivElement>(null);
+  const topShadeRef = useRef<HTMLDivElement>(null);
+  const bottomFlapRef = useRef<HTMLDivElement>(null);
+  const bottomShadeRef = useRef<HTMLDivElement>(null);
+  const faceRef = useRef<Face>(BLANK);
 
   useEffect(() => {
-    if (startTimer.current) clearTimeout(startTimer.current);
-    if (stepTimer.current) clearTimeout(stepTimer.current);
-    startTimer.current = null;
-    stepTimer.current = null;
+    const top = topRef.current;
+    const bottom = bottomRef.current;
+    const sheen = sheenRef.current;
+    const topFlap = topFlapRef.current;
+    const topShade = topShadeRef.current;
+    const bottomFlap = bottomFlapRef.current;
+    const bottomShade = bottomShadeRef.current;
+    if (
+      !top ||
+      !bottom ||
+      !sheen ||
+      !topFlap ||
+      !topShade ||
+      !bottomFlap ||
+      !bottomShade
+    )
+      return;
 
-    const normalized = FLAP_CHARS.includes(target.toUpperCase())
+    const char = FLAP_CHARS.includes(target.toUpperCase())
       ? target.toUpperCase()
       : " ";
-    if (normalized === tgtRef.current) return;
-    tgtRef.current = normalized;
+    const finalFace: Face = { char, accent: null };
 
-    if (normalized === " " && curRef.current === " ") return;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    let animations: Animation[] = [];
 
-    const scrambleCount =
-      normalized === " "
-        ? 8 + Math.floor(Math.random() * 8)
-        : 25 + Math.floor(Math.random() * 15);
+    const settle = () => {
+      topFlap.hidden = true;
+      bottomFlap.hidden = true;
+      sheen.style.opacity = "0";
+      animations.forEach((animation) => animation.cancel());
+      animations = [];
+      paint(top, TOP_HALF, faceRef.current, "top", STATIC_BG);
+      paint(bottom, BOTTOM_HALF, faceRef.current, "bottom", STATIC_BG);
+    };
 
-    const runStep = (i: number) => {
-      const isLast = i === scrambleCount;
-      const ch = isLast
-        ? normalized
-        : FLAP_CHARS[1 + Math.floor(Math.random() * (FLAP_CHARS.length - 1))];
+    const shuffle = () => {
+      const next: Face = {
+        char: FLAP_CHARS[
+          1 + Math.floor(Math.random() * (FLAP_CHARS.length - 1))
+        ],
+        accent:
+          Math.random() < 0.2
+            ? ACCENT_COLORS[Math.floor(Math.random() * ACCENT_COLORS.length)]
+            : null,
+      };
+      paint(top, TOP_HALF, faceRef.current, "top", FLAP_BG);
+      paint(bottom, BOTTOM_HALF, next, "bottom", STATIC_BG);
+      sheen.style.opacity = "0.45";
+      faceRef.current = next;
+    };
 
-      const newAccent = isLast
-        ? null
-        : Math.random() < 0.2
-          ? ACCENT_COLORS[Math.floor(Math.random() * ACCENT_COLORS.length)]
-          : null;
+    const land = () => {
+      const duration = flipDuration * 1000;
+      const drop = { duration: duration * 0.85, delay: duration * 0.5 };
 
-      setPrev(curRef.current);
-      setPrevAccent(accentRef.current);
-      curRef.current = ch;
-      accentRef.current = newAccent;
-      setCurrent(ch);
-      setAccent(newAccent);
-      setFlipId((n) => n + 1);
+      paint(topFlap, TOP_FLAP, faceRef.current, "top", FLAP_BG);
+      paint(bottomFlap, BOTTOM_FLAP, finalFace, "bottom", STATIC_BG);
+      faceRef.current = finalFace;
+      paint(top, TOP_HALF, finalFace, "top", STATIC_BG);
+      paint(bottom, BOTTOM_HALF, finalFace, "bottom", STATIC_BG);
+      topFlap.hidden = false;
+      bottomFlap.hidden = false;
 
-      if (!isLast) {
-        stepTimer.current = setTimeout(() => runStep(i + 1), stepMs);
+      animations = [
+        topFlap.animate(
+          { transform: ["rotateX(0deg)", "rotateX(-100deg)"] },
+          {
+            duration,
+            easing: "cubic-bezier(0.55, 0.055, 0.675, 0.19)",
+            fill: "both",
+          },
+        ),
+        topShade.animate({ opacity: [0, 0.6] }, { duration, fill: "both" }),
+        bottomFlap.animate(
+          { transform: ["rotateX(90deg)", "rotateX(0deg)"] },
+          {
+            ...drop,
+            easing: "cubic-bezier(0.33, 1.55, 0.64, 1)",
+            fill: "both",
+          },
+        ),
+        bottomShade.animate({ opacity: [0.4, 0] }, { ...drop, fill: "both" }),
+        sheen.animate(
+          { opacity: [0.5, 0] },
+          { duration: duration * 1.3, easing: "ease-out", fill: "both" },
+        ),
+      ];
+      timer = setTimeout(settle, duration * 1.35);
+    };
+
+    const stop = () => {
+      clearTimeout(timer);
+      settle();
+    };
+
+    if (char === faceRef.current.char && !faceRef.current.accent) return;
+
+    if (stepMs === 0) {
+      faceRef.current = finalFace;
+      settle();
+      return;
+    }
+
+    let stepsLeft =
+      char === " "
+        ? 7 + Math.floor(Math.random() * 8)
+        : 24 + Math.floor(Math.random() * 15);
+
+    const step = () => {
+      if (stepsLeft === 0) {
+        land();
+        return;
       }
+      stepsLeft -= 1;
+      shuffle();
+      timer = setTimeout(step, stepMs);
     };
 
-    startTimer.current = setTimeout(() => runStep(1), delay);
+    timer = setTimeout(step, delay);
 
-    return () => {
-      if (startTimer.current) clearTimeout(startTimer.current);
-      if (stepTimer.current) clearTimeout(stepTimer.current);
-      startTimer.current = null;
-      stepTimer.current = null;
-      tgtRef.current = null;
-    };
-  }, [target, delay, stepMs]);
+    return stop;
+  }, [target, delay, stepMs, flipDuration]);
 
-  const show = current === " " ? "\u00A0" : current;
-  const showPrev = prev === " " ? "\u00A0" : prev;
-
-  const textCx =
-    "absolute inset-x-0 flex select-none items-center justify-center font-mono font-bold tracking-wide";
-  const topBg = accent?.top ?? "bg-neutral-200/80 dark:bg-neutral-900";
-  const bottomBg = accent?.bottom ?? "bg-neutral-200/80 dark:bg-neutral-900";
-  const textColor = accent?.text ?? "text-neutral-800 dark:text-white";
-
-  const flapTopBg = prevAccent?.top ?? "bg-neutral-100 dark:bg-neutral-800";
-  const flapTextColor = prevAccent?.text ?? "text-neutral-800 dark:text-white";
-
-  const bottomDelay = flipDuration * 0.5;
+  const blank = toLabel(BLANK.char);
 
   return (
-    <div className="flex aspect-3/6 flex-col overflow-hidden rounded-[2px] border border-neutral-300 md:rounded-[3px] md:border-2 dark:border-black">
-      <div className="relative flex-1 perspective-dramatic transform-3d">
+    <div className="flex aspect-3/6 flex-col overflow-hidden rounded-[2px] border border-neutral-300 contain-content md:rounded-[3px] md:border-2 dark:border-black">
+      <div className="relative flex-1 perspective-dramatic">
         <div className="absolute inset-0 z-40 hidden flex-row items-center justify-center md:flex">
           <div className="h-1/2 w-px rounded-tr-sm rounded-br-sm bg-neutral-300 dark:bg-black" />
           <div className="flex h-px flex-1 bg-neutral-300 dark:bg-black" />
           <div className="h-1/2 w-px rounded-tl-sm rounded-bl-sm bg-neutral-300 dark:bg-black" />
         </div>
 
-        <div
-          className={cn(
-            "absolute inset-x-0 top-0 h-[calc(50%-0.5px)] overflow-hidden rounded-t-[3px]",
-            topBg,
-          )}
-        >
-          <div
-            className={cn(textCx, textColor, "top-0 h-[200%]")}
-            style={CELL_TEXT_STYLE}
-          >
-            {show}
+        <div ref={topRef} className={cn(TOP_HALF, STATIC_BG, FACE_TEXT)}>
+          <div className={cn(LETTER, "top-0")} style={CELL_TEXT_STYLE}>
+            {blank}
           </div>
         </div>
 
-        <div
-          className={cn(
-            "absolute inset-x-0 bottom-0 h-[calc(50%-0.5px)] overflow-hidden rounded-b-[3px]",
-            bottomBg,
-          )}
-        >
-          <div
-            className={cn(textCx, textColor, "bottom-0 h-[200%]")}
-            style={CELL_TEXT_STYLE}
-          >
-            {show}
+        <div ref={bottomRef} className={cn(BOTTOM_HALF, STATIC_BG, FACE_TEXT)}>
+          <div className={cn(LETTER, "bottom-0")} style={CELL_TEXT_STYLE}>
+            {blank}
           </div>
-          {flipId > 0 && (
-            <motion.div
-              key={`s${flipId}`}
-              className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_bottom,rgba(255,255,255,0.8),transparent_60%)] dark:bg-[linear-gradient(to_bottom,rgba(0,0,0,0.8),transparent_60%)]"
-              initial={{ opacity: 0.5 }}
-              animate={{ opacity: 0 }}
-              transition={{ duration: flipDuration * 1.3, ease: "easeOut" }}
-            />
-          )}
+          <div
+            ref={sheenRef}
+            className={cn(
+              SHADE,
+              "bg-[linear-gradient(to_bottom,rgba(255,255,255,0.8),transparent_60%)] opacity-0 dark:bg-[linear-gradient(to_bottom,rgba(0,0,0,0.8),transparent_60%)]",
+            )}
+          />
         </div>
 
-        {flipId > 0 && (
-          <motion.div
-            key={flipId}
+        <div
+          ref={topFlapRef}
+          hidden
+          className={cn(TOP_FLAP, FLAP_BG, FACE_TEXT)}
+        >
+          <div className={cn(LETTER, "top-0")} style={CELL_TEXT_STYLE}>
+            {blank}
+          </div>
+          <div
+            ref={topShadeRef}
             className={cn(
-              "absolute inset-x-0 top-0 z-10 h-[calc(50%-0.5px)] origin-bottom overflow-hidden rounded-t-[3px] backface-hidden transform-3d",
-              flapTopBg,
+              SHADE,
+              "bg-[linear-gradient(to_bottom,rgba(255,255,255,0),rgba(255,255,255,1))] dark:bg-[linear-gradient(to_bottom,rgba(0,0,0,0),rgba(0,0,0,1))]",
             )}
-            initial={{ rotateX: 0 }}
-            animate={{ rotateX: -100 }}
-            transition={{
-              duration: flipDuration,
-              ease: [0.55, 0.055, 0.675, 0.19],
-            }}
-          >
-            <div
-              className={cn(textCx, flapTextColor, "top-0 h-[200%]")}
-              style={CELL_TEXT_STYLE}
-            >
-              {showPrev}
-            </div>
-            <motion.div
-              className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_bottom,rgba(255,255,255,0),rgba(255,255,255,1))] dark:bg-[linear-gradient(to_bottom,rgba(0,0,0,0),rgba(0,0,0,1))]"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 0.6 }}
-              transition={{ duration: flipDuration }}
-            />
-          </motion.div>
-        )}
+          />
+        </div>
 
-        {flipId > 0 && (
-          <motion.div
-            key={`b${flipId}`}
+        <div
+          ref={bottomFlapRef}
+          hidden
+          className={cn(BOTTOM_FLAP, STATIC_BG, FACE_TEXT)}
+        >
+          <div className={cn(LETTER, "bottom-0")} style={CELL_TEXT_STYLE}>
+            {blank}
+          </div>
+          <div
+            ref={bottomShadeRef}
             className={cn(
-              "absolute inset-x-0 bottom-0 z-10 h-[calc(50%-0.5px)] origin-top overflow-hidden rounded-b-[3px] backface-hidden transform-3d",
-              bottomBg,
+              SHADE,
+              "bg-[linear-gradient(to_top,rgba(255,255,255,0),rgba(255,255,255,0.6))] dark:bg-[linear-gradient(to_top,rgba(0,0,0,0),rgba(0,0,0,0.6))]",
             )}
-            initial={{ rotateX: 90 }}
-            animate={{ rotateX: 0 }}
-            transition={{
-              duration: flipDuration * 0.85,
-              delay: bottomDelay,
-              ease: [0.33, 1.55, 0.64, 1],
-            }}
-          >
-            <div
-              className={cn(textCx, textColor, "bottom-0 h-[200%]")}
-              style={CELL_TEXT_STYLE}
-            >
-              {show}
-            </div>
-            <motion.div
-              className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(255,255,255,0),rgba(255,255,255,0.6))] dark:bg-[linear-gradient(to_top,rgba(0,0,0,0),rgba(0,0,0,0.6))]"
-              initial={{ opacity: 0.4 }}
-              animate={{ opacity: 0 }}
-              transition={{
-                duration: flipDuration * 0.85,
-                delay: bottomDelay,
-              }}
-            />
-          </motion.div>
-        )}
+          />
+        </div>
 
         <div className="pointer-events-none absolute inset-x-0 top-1/2 z-20 h-px -translate-y-[0.5px] bg-neutral-400/50 dark:bg-black/50" />
       </div>
