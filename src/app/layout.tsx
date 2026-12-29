@@ -3,6 +3,8 @@ import { Funnel_Display, Funnel_Sans } from "next/font/google";
 
 import { cn } from "cn";
 
+import { siteDescription, siteName, siteUrl } from "@/lib/seo";
+
 import "./globals.css";
 
 const funnelDisplay = Funnel_Display({
@@ -16,12 +18,9 @@ const funnelSans = Funnel_Sans({
 });
 
 export const metadata: Metadata = {
-  title: {
-    default: "Built by Who | Websites and first products, built and launched",
-    template: "%s | Built by Who",
-  },
-  description:
-    "We design, build and launch websites for businesses and first versions of new products. No technical knowledge needed.",
+  metadataBase: siteUrl ? new URL(siteUrl) : undefined,
+  title: { default: siteName, template: `%s | ${siteName}` },
+  description: siteDescription,
 };
 
 export const viewport: Viewport = {

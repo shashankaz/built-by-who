@@ -1,16 +1,17 @@
-import type { Metadata } from "next";
-
 import { cn } from "cn";
 
 import { container, pageHeading } from "@/components/ui/styles";
 
 import { EnquiryForm } from "@/components/contact/enquiry-form";
 
-export const metadata: Metadata = {
-  title: "Contact",
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata({
+  path: "/contact",
+  title: "Start your website or MVP",
   description:
-    "Tap through a few quick questions about your business or idea, and we'll reply with what we'd suggest.",
-};
+    "Tap through a few quick questions about your business or idea and tell us where to reply. There's no message to write.",
+});
 
 const ContactPage = () => {
   return (

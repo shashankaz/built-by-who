@@ -1,22 +1,33 @@
-import type { Metadata } from "next";
-
 import { cn } from "cn";
 
 import { ContactBand } from "@/components/shared/contact-band";
+import { JsonLd } from "@/components/shared/json-ld";
 import { PageIntro } from "@/components/ui/page-intro";
 import { container } from "@/components/ui/styles";
 
 import { questions } from "@/content";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Questions",
+export const metadata = pageMetadata({
+  path: "/questions",
+  title: "Questions about websites and MVPs",
   description:
-    "Answers about working with us: rough ideas, MVPs, changes, ownership and what happens after launch.",
-};
+    "Answers on rough ideas, what an MVP is, changing your mind partway, who owns the code and what happens after launch.",
+});
 
 const QuestionsPage = () => {
   return (
     <>
+      <JsonLd
+        data={{
+          "@type": "FAQPage",
+          mainEntity: questions.map(({ q, a }) => ({
+            "@type": "Question",
+            name: q,
+            acceptedAnswer: { "@type": "Answer", text: a },
+          })),
+        }}
+      />
       <PageIntro title="Questions you might have">
         If yours isn&apos;t here, get in touch and ask us when we reply.
       </PageIntro>

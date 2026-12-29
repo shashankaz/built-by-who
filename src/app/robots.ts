@@ -1,0 +1,10 @@
+import type { MetadataRoute } from "next";
+
+import { siteUrl } from "@/lib/seo";
+
+const robots = (): MetadataRoute.Robots => ({
+  rules: { userAgent: "*", allow: "/" },
+  sitemap: siteUrl && new URL("/sitemap.xml", siteUrl).href,
+});
+
+export default robots;

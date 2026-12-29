@@ -1,5 +1,3 @@
-import type { Metadata } from "next";
-
 import { cn } from "cn";
 
 import { ContactBand } from "@/components/shared/contact-band";
@@ -7,12 +5,14 @@ import { PageIntro } from "@/components/ui/page-intro";
 import { container } from "@/components/ui/styles";
 
 import { steps } from "@/content";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "How it goes",
+export const metadata = pageMetadata({
+  path: "/process",
+  title: "How we build your website or MVP",
   description:
-    "The four steps from your first message to launch, and what we need from you at each one.",
-};
+    "The four steps from your first message to launch: what we do at each one, and what we need from you along the way.",
+});
 
 const ProcessPage = () => {
   return (

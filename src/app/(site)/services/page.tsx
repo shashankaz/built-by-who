@@ -1,5 +1,3 @@
-import type { Metadata } from "next";
-
 import { cn } from "cn";
 
 import { ContactBand } from "@/components/shared/contact-band";
@@ -11,12 +9,14 @@ import { PriceLine } from "@/components/services/price-line";
 import { ServiceList } from "@/components/services/service-list";
 
 import { paths } from "@/content";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Services",
+export const metadata = pageMetadata({
+  path: "/services",
+  title: "Website design and MVP development",
   description:
-    "Websites for businesses that need to be online, and first versions of new products for people with an idea.",
-};
+    "Get a website for your business, or a first version (MVP) of your product idea. See what each one includes and what we'll need from you.",
+});
 
 const ServicesPage = () => {
   return (

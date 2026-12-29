@@ -1,6 +1,7 @@
 import { cn } from "cn";
 
 import { ContactBand } from "@/components/shared/contact-band";
+import { JsonLd } from "@/components/shared/json-ld";
 import { ProjectGrid } from "@/components/shared/project-grid";
 import { StartLink } from "@/components/shared/start-link";
 import { Button } from "@/components/ui/button";
@@ -11,11 +12,32 @@ import { HeroRibbon } from "@/components/home/hero-ribbon";
 import { MessageBoard } from "@/components/home/message-board";
 
 import { paths, projects, steps } from "@/content";
+import { pageMetadata, siteDescription, siteName, siteUrl } from "@/lib/seo";
 import { showWork } from "@/site";
+
+export const metadata = pageMetadata({
+  path: "/",
+  title: "Websites and MVPs, built and launched | Built by Who",
+  description: siteDescription,
+});
 
 const HomePage = () => {
   return (
     <>
+      {siteUrl && (
+        <>
+          <JsonLd
+            data={{
+              "@type": "Organization",
+              name: siteName,
+              url: siteUrl,
+              logo: new URL("/apple-icon.png", siteUrl).href,
+              description: siteDescription,
+            }}
+          />
+          <JsonLd data={{ "@type": "WebSite", name: siteName, url: siteUrl }} />
+        </>
+      )}
       <section className="overflow-hidden">
         <div
           className={cn(

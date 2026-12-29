@@ -1,5 +1,3 @@
-import type { Metadata } from "next";
-
 import { cn } from "cn";
 
 import { ContactBand } from "@/components/shared/contact-band";
@@ -8,12 +6,16 @@ import { PageIntro } from "@/components/ui/page-intro";
 import { container } from "@/components/ui/styles";
 
 import { projects } from "@/content";
+import { pageMetadata } from "@/lib/seo";
 import { showWork } from "@/site";
 
-export const metadata: Metadata = {
-  title: "Work",
-  description: "Websites and products we've designed, built and launched.",
-};
+export const metadata = pageMetadata({
+  path: "/work",
+  title: "Websites and products we've built",
+  description:
+    "Websites and first products we've designed, built and launched for small businesses and founders.",
+  isIndexed: showWork,
+});
 
 const WorkPage = () => {
   return (
