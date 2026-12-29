@@ -5,13 +5,14 @@ import { JsonLd } from "@/components/shared/json-ld";
 import { ProjectGrid } from "@/components/shared/project-grid";
 import { StartLink } from "@/components/shared/start-link";
 import { Button } from "@/components/ui/button";
+import { RotatingText } from "@/components/ui/rotating-text";
 import { container, heading, pageHeading } from "@/components/ui/styles";
 import { TextLink } from "@/components/ui/text-link";
 
 import { HeroRibbon } from "@/components/home/hero-ribbon";
 import { MessageBoard } from "@/components/home/message-board";
 
-import { paths, projects, steps } from "@/content";
+import { paths, projects, steps, thingsWeBuild } from "@/content";
 import { pageMetadata, siteDescription, siteName, siteUrl } from "@/lib/seo";
 import { showWork } from "@/site";
 
@@ -132,7 +133,19 @@ const HomePage = () => {
         </div>
       </section>
 
-      <ContactBand />
+      <ContactBand
+        title={
+          <>
+            Let&apos;s build your{" "}
+            <span className="mt-2 block lg:mt-0 lg:inline">
+              <RotatingText
+                texts={thingsWeBuild}
+                label="website or first product"
+              />
+            </span>
+          </>
+        }
+      />
     </>
   );
 };

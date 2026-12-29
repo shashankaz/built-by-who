@@ -19,6 +19,13 @@ export type Path = {
   action: string;
 };
 
+export const thingsWeBuild = [
+  "website",
+  "first product",
+  "online store",
+  "mobile app",
+];
+
 export const paths: Path[] = [
   {
     kind: "website",

@@ -6,7 +6,7 @@ import { container, heading } from "@/components/ui/styles";
 import type { EnquiryKind } from "@/content";
 
 type ContactBandProps = {
-  title?: string;
+  title?: React.ReactNode;
   body?: string;
   action?: string;
   kind?: EnquiryKind;

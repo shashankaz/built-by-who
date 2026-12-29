@@ -8,37 +8,32 @@ import { navLinks } from "@/site";
 
 export const SiteFooter = () => {
   return (
-    <footer className="bg-ink text-canvas">
-      <div
-        className={cn(
-          container,
-          "flex flex-col gap-6 py-10 md:flex-row md:items-baseline md:justify-between",
-        )}
-      >
-        <p>
-          <span className="font-display text-lg font-semibold tracking-tight">
+    <footer className="overflow-hidden">
+      <div className={cn(container, "pt-16 pb-10 lg:pt-20 lg:pb-14")}>
+        <div className="flex flex-col gap-6 text-lg text-ink-soft lg:flex-row lg:items-baseline lg:justify-between">
+          <p>Who built this site? We did.</p>
+          <nav aria-label="Footer">
+            <ul className="flex flex-wrap gap-x-8 gap-y-3">
+              {[...navLinks, { href: "/contact", label: "Contact" }].map(
+                (link) => (
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
+                      className="transition-colors hover:text-ink"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ),
+              )}
+            </ul>
+          </nav>
+        </div>
+        <div className="@container mt-16 lg:mt-24">
+          <p className="-mx-[0.07em] font-display text-[18cqw] leading-none font-semibold tracking-[-0.04em] whitespace-nowrap">
             Built by Who
-          </span>
-          <span className="mt-1 block text-band">
-            Who built this site? We did.
-          </span>
-        </p>
-        <nav aria-label="Footer">
-          <ul className="flex flex-wrap gap-x-7 gap-y-3">
-            {[...navLinks, { href: "/contact", label: "Contact" }].map(
-              (link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-band transition-colors hover:text-canvas focus-visible:outline-canvas"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ),
-            )}
-          </ul>
-        </nav>
+          </p>
+        </div>
       </div>
     </footer>
   );
