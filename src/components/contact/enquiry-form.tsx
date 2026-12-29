@@ -1,0 +1,180 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+
+import { useEnquiry } from "@/components/shared/enquiry-context";
+import { Button } from "@/components/ui/button";
+
+import { enquiryKinds, enquiryQuestions } from "@/content";
+
+type Option = { value: string; label: string };
+
+const questionClass =
+  "font-display text-2xl font-semibold tracking-tight outline-none sm:text-3xl";
+
+const isEmail = (value: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+
+const isPhone = (value: string) =>
+  /^\+?[\d\s().-]+$/.test(value) && /^\d{7,15}$/.test(value.replace(/\D/g, ""));
+
+export const EnquiryForm = () => {
+  const { attempt } = useEnquiry();
+  return <EnquirySteps key={attempt} />;
+};
+
+const EnquirySteps = () => {
+  const { answers, choose, goBack, startAgain } = useEnquiry();
+
+  const [sentTo, setSentTo] = useState("");
+  const [error, setError] = useState("");
+
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const shouldFocus = useRef(false);
+
+  const kind = enquiryKinds.find(({ value }) => value === answers[0]);
+  const questions = enquiryQuestions[kind?.value ?? "unsure"];
+  const question = kind ? questions[answers.length - 1] : undefined;
+  const stepCount = questions.length + 2;
+  const isSent = sentTo !== "";
+
+  useEffect(() => {
+    if (!shouldFocus.current) return;
+
+    shouldFocus.current = false;
+    headingRef.current?.focus({ preventScroll: true });
+  }, [answers.length, isSent]);
+
+  const handleChoose = (value: string) => {
+    shouldFocus.current = true;
+    choose(value);
+  };
+
+  const handleBack = () => {
+    shouldFocus.current = true;
+    goBack();
+  };
+
+  const handleSubmit = (event: React.SubmitEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+    const contact = String(formData.get("contact") ?? "").trim();
+
+    if (!isEmail(contact) && !isPhone(contact)) {
+      setError("Check your email or phone number. We need it to reply.");
+      return;
+    }
+
+    console.log("Enquiry:", {
+      need: kind?.label,
+      ...Object.fromEntries(
+        questions.map(({ id }, index) => [id, answers[index + 1]]),
+      ),
+      contact,
+    });
+    shouldFocus.current = true;
+    setSentTo(contact);
+  };
+
+  if (isSent) {
+    return (
+      <div>
+        <h2 ref={headingRef} tabIndex={-1} className={questionClass}>
+          Got it, thank you.
+        </h2>
+        <p className="mt-3 text-lg">We&apos;ll reply to {sentTo}.</p>
+        <div className="mt-8">
+          <Button variant="secondary" onClick={startAgain}>
+            Start again
+          </Button>
+        </div>
+      </div>
+    );
+  }
+
+  const options: Option[] | undefined = !kind
+    ? enquiryKinds
+    : question?.options.map((option) => ({ value: option, label: option }));
+
+  return (
+    <div>
+      <p className="font-medium">
+        Step {answers.length + 1} of {stepCount}
+      </p>
+      <div
+        aria-hidden="true"
+        className="mt-3 h-1.5 overflow-hidden rounded-full bg-ink/20"
+      >
+        <div
+          className="h-full origin-left rounded-full bg-ink transition-transform duration-300"
+          style={{ transform: `scaleX(${(answers.length + 1) / stepCount})` }}
+        />
+      </div>
+
+      <div
+        key={answers.length}
+        className="mt-8 transition duration-300 starting:translate-x-4 starting:opacity-0"
+      >
+        <h2 ref={headingRef} tabIndex={-1} className={questionClass}>
+          {!kind
+            ? "What do you need?"
+            : (question?.title ?? "Where should we reply?")}
+        </h2>
+
+        {options ? (
+          <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+            {options.map((option) => (
+              <li key={option.value}>
+                <button
+                  type="button"
+                  onClick={() => handleChoose(option.value)}
+                  className="flex min-h-16 w-full cursor-pointer items-center rounded-xl border border-ink-soft bg-field px-5 py-3 text-left text-lg font-medium transition-colors hover:bg-ink hover:text-canvas"
+                >
+                  {option.label}
+                </button>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <form onSubmit={handleSubmit} className="mt-6">
+            <label htmlFor="contact" className="font-medium">
+              Your email or phone number
+            </label>
+            <input
+              id="contact"
+              name="contact"
+              type="text"
+              required
+              maxLength={200}
+              autoComplete="email"
+              aria-invalid={error ? true : undefined}
+              aria-describedby={error ? "contact-error" : undefined}
+              className="mt-2 h-12 w-full rounded-lg border border-ink-soft bg-field px-4 text-lg aria-invalid:border-alert"
+            />
+
+            <p
+              id="contact-error"
+              role="alert"
+              className="mt-3 w-fit rounded-md bg-field px-3 py-1 text-alert empty:hidden"
+            >
+              {error}
+            </p>
+
+            <div className="mt-6">
+              <Button type="submit">Send</Button>
+            </div>
+          </form>
+        )}
+      </div>
+
+      {answers.length > 0 && (
+        <button
+          type="button"
+          onClick={handleBack}
+          className="mt-8 cursor-pointer font-medium underline decoration-2 underline-offset-4"
+        >
+          Back
+        </button>
+      )}
+    </div>
+  );
+};

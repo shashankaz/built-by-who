@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json.schemastore.org/prettierrc",
+  "printWidth": 80,
+  "tabWidth": 2,
+  "useTabs": false,
+  "semi": true,
+  "singleQuote": false,
+  "jsxSingleQuote": false,
+  "quoteProps": "as-needed",
+  "trailingComma": "all",
+  "bracketSpacing": true,
+  "bracketSameLine": false,
+  "objectWrap": "preserve",
+  "arrowParens": "always",
+  "singleAttributePerLine": false,
+  "proseWrap": "preserve",
+  "htmlWhitespaceSensitivity": "css",
+  "embeddedLanguageFormatting": "auto",
+  "endOfLine": "auto",
+  "plugins": [
+    "@ianvs/prettier-plugin-sort-imports",
+    "prettier-plugin-tailwindcss"
+  ],
+  "importOrder": [
+    "^react(-dom)?(/.*)?$",
+    "^next(/.*)?$",
+    "",
+    "<BUILTIN_MODULES>",
+    "<THIRD_PARTY_MODULES>",
+    "",
+    "^@/components/(ui|shared)/.*$",
+    "",
+    "^@/components/.*$",
+    "",
+    "^@/.*$",
+    "^\\."
+  ],
+  "importOrderTypeScriptVersion": "5.9.3",
+  "tailwindStylesheet": "./src/app/globals.css",
+  "tailwindFunctions": ["cn"],
+  "tailwindPreserveWhitespace": false,
+  "tailwindPreserveDuplicates": false
+}

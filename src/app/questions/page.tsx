@@ -1,0 +1,49 @@
+import type { Metadata } from "next";
+
+import { cn } from "cn";
+
+import { ContactBand } from "@/components/shared/contact-band";
+import { PageIntro } from "@/components/ui/page-intro";
+import { container } from "@/components/ui/styles";
+
+import { questions } from "@/content";
+
+export const metadata: Metadata = {
+  title: "Questions",
+  description:
+    "Answers about working with us: rough ideas, MVPs, changes, ownership and what happens after launch.",
+};
+
+const QuestionsPage = () => {
+  return (
+    <>
+      <PageIntro title="Questions you might have">
+        If yours isn&apos;t here, get in touch and ask us when we reply.
+      </PageIntro>
+
+      <dl className={cn(container, "pb-20 lg:pb-28")}>
+        {questions.map((item) => (
+          <div
+            key={item.q}
+            className="grid gap-3 border-t border-line py-8 lg:grid-cols-[1fr_1.4fr] lg:gap-16"
+          >
+            <dt className="font-display text-xl leading-snug font-semibold tracking-tight text-balance">
+              {item.q}
+            </dt>
+            <dd className="max-w-[60ch] text-lg leading-relaxed text-ink-soft">
+              {item.a}
+            </dd>
+          </div>
+        ))}
+      </dl>
+
+      <ContactBand
+        title="Still wondering about something?"
+        body="Tell us where to reach you, and ask us anything when we reply."
+        action="Get in touch"
+      />
+    </>
+  );
+};
+
+export default QuestionsPage;

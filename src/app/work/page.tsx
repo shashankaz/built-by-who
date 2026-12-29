@@ -1,0 +1,38 @@
+import type { Metadata } from "next";
+
+import { cn } from "cn";
+
+import { ContactBand } from "@/components/shared/contact-band";
+import { ProjectGrid } from "@/components/shared/project-grid";
+import { PageIntro } from "@/components/ui/page-intro";
+import { container } from "@/components/ui/styles";
+
+import { projects } from "@/content";
+import { showWork } from "@/site";
+
+export const metadata: Metadata = {
+  title: "Work",
+  description: "Websites and products we've designed, built and launched.",
+};
+
+const WorkPage = () => {
+  return (
+    <>
+      <PageIntro title="Things we've built">
+        {showWork
+          ? "Websites and products we've designed, built and launched."
+          : "We're still adding projects to this page. Get in touch and we'll tell you about our past work."}
+      </PageIntro>
+
+      {showWork && (
+        <div className={cn(container, "pb-20 lg:pb-28")}>
+          <ProjectGrid projects={projects} />
+        </div>
+      )}
+
+      <ContactBand title="Want yours on this page?" />
+    </>
+  );
+};
+
+export default WorkPage;

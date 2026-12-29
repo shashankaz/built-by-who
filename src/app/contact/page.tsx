@@ -1,0 +1,37 @@
+import type { Metadata } from "next";
+
+import { cn } from "cn";
+
+import { container, pageHeading } from "@/components/ui/styles";
+
+import { EnquiryForm } from "@/components/contact/enquiry-form";
+
+export const metadata: Metadata = {
+  title: "Contact",
+  description:
+    "Tap through a few quick questions about your business or idea, and we'll reply with what we'd suggest.",
+};
+
+const ContactPage = () => {
+  return (
+    <section className="grow bg-band">
+      <div
+        className={cn(
+          container,
+          "grid gap-12 py-12 lg:grid-cols-[1fr_1.3fr] lg:gap-20 lg:py-20",
+        )}
+      >
+        <div>
+          <h1 className={pageHeading}>Tell us what you have in mind</h1>
+          <p className="mt-6 max-w-[40ch] text-xl leading-relaxed">
+            Tap the answers that fit, then tell us where to reply. There&apos;s
+            no message to write.
+          </p>
+        </div>
+        <EnquiryForm />
+      </div>
+    </section>
+  );
+};
+
+export default ContactPage;
