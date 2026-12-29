@@ -46,7 +46,7 @@ const RootLayout: React.FC<LayoutProps<"/">> = ({ children }) => {
         <EnquiryProvider>
           <ClickSpark
             sparkColor={["#147573", "#222222"]}
-            className="flex min-h-dvh flex-col pt-18"
+            className="flex min-h-dvh flex-col pt-20"
             style={{ height: "auto" }}
           >
             <SiteHeader />

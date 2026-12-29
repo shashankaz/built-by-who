@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 const ContactPage = () => {
   return (
-    <section className="grow bg-band">
+    <section className="-mt-20 grow bg-band pt-20">
       <div
         className={cn(
           container,
