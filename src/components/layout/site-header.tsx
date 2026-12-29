@@ -8,6 +8,8 @@ import { cn } from "cn";
 
 import { StartLink } from "@/components/shared/start-link";
 
+import { NavLinks } from "@/components/layout/nav-links";
+
 import { navLinks } from "@/site";
 
 const mobileLinks = [
@@ -70,18 +72,7 @@ export const SiteHeader = () => {
             Built by Who
           </Link>
           <div className="flex items-center gap-2 md:gap-8">
-            <nav aria-label="Main" className="hidden gap-8 md:flex">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  aria-current={pathname === link.href ? "page" : undefined}
-                  className="underline decoration-transparent decoration-2 underline-offset-8 transition-colors hover:decoration-ink/40 aria-[current=page]:decoration-accent"
-                >
-                  {link.label}
-                </Link>
-              ))}
-            </nav>
+            <NavLinks pathname={pathname} />
             <div className="hidden min-[360px]:block">
               <StartLink size="small">Contact us</StartLink>
             </div>
