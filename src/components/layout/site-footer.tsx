@@ -35,8 +35,8 @@ export const SiteFooter = () => {
           </nav>
         </div>
         <div className="@container mt-10 sm:mt-16 lg:mt-24">
-          <p className="-mx-[0.07em] font-display text-[18cqw] leading-none font-semibold tracking-[-0.04em] whitespace-nowrap">
-            Built by Who
+          <p className="-mx-[0.07em] font-display text-[17.2cqw] leading-none font-semibold tracking-[-0.04em] whitespace-nowrap">
+            Build by Who
           </p>
         </div>
       </div>

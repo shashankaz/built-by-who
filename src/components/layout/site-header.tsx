@@ -69,7 +69,7 @@ export const SiteHeader = () => {
             href="/"
             className="font-display text-lg font-semibold tracking-tight whitespace-nowrap sm:text-xl"
           >
-            Built by Who
+            Build by Who
           </Link>
           <div className="flex items-center gap-2 md:gap-8">
             <NavLinks pathname={pathname} />

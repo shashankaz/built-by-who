@@ -18,7 +18,7 @@ import { showWork } from "@/site";
 
 export const metadata = pageMetadata({
   path: "/",
-  title: "Websites and MVPs, built and launched | Built by Who",
+  title: "Websites and MVPs, built and launched | Build by Who",
   description: siteDescription,
 });
 

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-export const siteName = "Built by Who";
+export const siteName = "Build by Who";
 export const siteUrl = process.env.SITE_URL?.replace(/\/+$/, "") || undefined;
 
 export const siteDescription =
@@ -10,7 +10,7 @@ const shareImage = {
   url: "/share.jpg",
   width: 1200,
   height: 630,
-  alt: "Built by Who: your website or first product, built and launched",
+  alt: "Build by Who: your website or first product, built and launched",
 };
 
 type PageDetails = {
