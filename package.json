@@ -10,7 +10,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "generate": "prisma generate",
-    "migrate": "prisma migrate dev"
+    "migrate": "prisma migrate dev",
+    "pull": "prisma db pull"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.37",
