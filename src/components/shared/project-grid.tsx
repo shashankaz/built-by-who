@@ -18,7 +18,7 @@ export const ProjectGrid: React.FC<ProjectGridProps> = ({ projects }) => {
   }
 
   return (
-    <ul className="grid gap-x-8 gap-y-14 md:grid-cols-2">
+    <ul className="grid gap-x-8 gap-y-10 sm:gap-y-14 md:grid-cols-2">
       {projects.map((project) => (
         <li key={project.name}>
           <div className="relative aspect-16/10 overflow-hidden rounded-xl border border-line bg-canvas-deep">
@@ -30,7 +30,7 @@ export const ProjectGrid: React.FC<ProjectGridProps> = ({ projects }) => {
               className="object-cover object-top"
             />
           </div>
-          <h3 className="mt-5 font-display text-xl font-semibold tracking-tight">
+          <h3 className="mt-4 font-display text-lg font-semibold tracking-tight sm:mt-5 sm:text-xl">
             {project.url ? (
               <a
                 href={project.url}
@@ -44,7 +44,7 @@ export const ProjectGrid: React.FC<ProjectGridProps> = ({ projects }) => {
               project.name
             )}
           </h3>
-          <p className="mt-2 max-w-[52ch] leading-relaxed text-ink-soft">
+          <p className="mt-1.5 max-w-[52ch] text-[0.9375rem] leading-relaxed text-ink-soft sm:mt-2 sm:text-base">
             {project.summary}
           </p>
         </li>

@@ -10,7 +10,7 @@ import { enquiryKinds, enquiryQuestions } from "@/content";
 type Option = { value: string; label: string };
 
 const questionClass =
-  "font-display text-2xl font-semibold tracking-tight outline-none sm:text-3xl";
+  "font-display text-[1.375rem] leading-snug font-semibold tracking-tight outline-none sm:text-3xl sm:leading-[1.2]";
 
 const isEmail = (value: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 
@@ -81,7 +81,9 @@ const EnquirySteps = () => {
         <h2 ref={headingRef} tabIndex={-1} className={questionClass}>
           Got it, thank you.
         </h2>
-        <p className="mt-3 text-lg">We&apos;ll reply to {sentTo}.</p>
+        <p className="mt-3 text-base sm:text-lg">
+          We&apos;ll reply to {sentTo}.
+        </p>
         <div className="mt-8">
           <Button variant="secondary" onClick={startAgain}>
             Start again
@@ -112,7 +114,7 @@ const EnquirySteps = () => {
 
       <div
         key={answers.length}
-        className="mt-8 transition duration-300 starting:translate-x-4 starting:opacity-0"
+        className="mt-6 transition duration-300 sm:mt-8 starting:translate-x-4 starting:opacity-0"
       >
         <h2 ref={headingRef} tabIndex={-1} className={questionClass}>
           {!kind
@@ -121,13 +123,13 @@ const EnquirySteps = () => {
         </h2>
 
         {options ? (
-          <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+          <ul className="mt-5 grid gap-2.5 sm:mt-6 sm:grid-cols-2 sm:gap-3">
             {options.map((option) => (
               <li key={option.value}>
                 <button
                   type="button"
                   onClick={() => handleChoose(option.value)}
-                  className="flex min-h-16 w-full cursor-pointer items-center rounded-xl border border-ink-soft bg-field px-5 py-3 text-left text-lg font-medium transition-colors hover:border-accent-deep hover:bg-accent-deep hover:text-canvas"
+                  className="flex min-h-14 w-full cursor-pointer items-center rounded-xl border border-ink-soft bg-field px-4 py-3 text-left text-base font-medium transition-colors hover:border-accent-deep hover:bg-accent-deep hover:text-canvas sm:min-h-16 sm:px-5 sm:text-lg"
                 >
                   {option.label}
                 </button>
@@ -148,7 +150,7 @@ const EnquirySteps = () => {
               autoComplete="email"
               aria-invalid={error ? true : undefined}
               aria-describedby={error ? "contact-error" : undefined}
-              className="mt-2 h-12 w-full rounded-lg border border-ink-soft bg-field px-4 text-lg aria-invalid:border-alert"
+              className="mt-2 h-12 w-full rounded-lg border border-ink-soft bg-field px-4 text-base aria-invalid:border-alert sm:text-lg"
             />
 
             <p

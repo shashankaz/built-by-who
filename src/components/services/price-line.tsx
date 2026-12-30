@@ -15,7 +15,7 @@ export const PriceLine: React.FC<PriceLineProps> = ({ price, timeline }) => {
   return (
     <p className="mt-7 flex flex-wrap items-baseline gap-x-4 gap-y-1">
       {price && (
-        <span className="font-display text-2xl font-semibold tracking-tight">
+        <span className="font-display text-xl font-semibold tracking-tight sm:text-2xl">
           {price}
         </span>
       )}

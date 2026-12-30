@@ -14,7 +14,7 @@ const variants = {
 
 const sizes = {
   small: "h-9 rounded-[0.625rem] px-3.5 text-sm",
-  regular: "h-11 rounded-xl px-5 text-base",
+  regular: "h-11 rounded-xl px-4.5 text-[0.9375rem] sm:px-5 sm:text-base",
 };
 
 type ButtonStyle = {

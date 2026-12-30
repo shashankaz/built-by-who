@@ -23,12 +23,14 @@ export const ContactBand: React.FC<ContactBandProps> = ({
       <div
         className={cn(
           container,
-          "flex flex-col items-start gap-8 py-16 md:flex-row md:items-center md:justify-between lg:py-24",
+          "flex flex-col items-start gap-6 py-12 sm:gap-8 sm:py-16 md:flex-row md:items-center md:justify-between lg:py-24",
         )}
       >
         <div>
           <h2 className={heading}>{title}</h2>
-          <p className="mt-4 max-w-[52ch] text-lg leading-relaxed">{body}</p>
+          <p className="mt-3 max-w-[52ch] text-base leading-relaxed sm:mt-4 sm:text-lg">
+            {body}
+          </p>
         </div>
         <StartLink kind={kind}>{action}</StartLink>
       </div>

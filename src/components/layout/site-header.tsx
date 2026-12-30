@@ -67,7 +67,7 @@ export const SiteHeader = () => {
         <div className="flex h-14 items-center justify-between gap-4 px-3 sm:px-4">
           <Link
             href="/"
-            className="font-display text-xl font-semibold tracking-tight whitespace-nowrap"
+            className="font-display text-lg font-semibold tracking-tight whitespace-nowrap sm:text-xl"
           >
             Built by Who
           </Link>
@@ -82,7 +82,7 @@ export const SiteHeader = () => {
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
               onClick={() => setMenuOpenOn(menuOpen ? null : pathname)}
-              className="h-10 cursor-pointer rounded-lg px-3 font-medium md:hidden"
+              className="h-10 cursor-pointer rounded-lg px-3 text-[0.9375rem] font-medium sm:text-base md:hidden"
             >
               {menuOpen ? "Close" : "Menu"}
             </button>
@@ -102,7 +102,7 @@ export const SiteHeader = () => {
                   href={link.href}
                   aria-current={pathname === link.href ? "page" : undefined}
                   onClick={() => setMenuOpenOn(null)}
-                  className="block py-4 font-display text-xl font-medium text-ink-soft aria-[current=page]:text-ink"
+                  className="block py-3.5 font-display text-lg font-medium text-ink-soft aria-[current=page]:text-ink sm:py-4 sm:text-xl"
                 >
                   {link.label}
                 </Link>

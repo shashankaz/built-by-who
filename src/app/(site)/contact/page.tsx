@@ -19,12 +19,12 @@ const ContactPage = () => {
       <div
         className={cn(
           container,
-          "grid gap-12 py-12 lg:grid-cols-[1fr_1.3fr] lg:gap-20 lg:py-20",
+          "grid gap-9 py-8 sm:gap-12 sm:py-12 lg:grid-cols-[1fr_1.3fr] lg:gap-20 lg:py-20",
         )}
       >
         <div>
           <h1 className={pageHeading}>Tell us what you have in mind</h1>
-          <p className="mt-6 max-w-[40ch] text-xl leading-relaxed">
+          <p className="mt-4 max-w-[40ch] text-[1.0625rem] leading-relaxed sm:mt-6 sm:text-xl">
             Tap the answers that fit, then tell us where to reply. There&apos;s
             no message to write.
           </p>

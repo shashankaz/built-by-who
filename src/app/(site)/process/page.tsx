@@ -22,26 +22,26 @@ const ProcessPage = () => {
         one.
       </PageIntro>
 
-      <ol className={cn(container, "pb-20 lg:pb-28")}>
+      <ol className={cn(container, "pb-14 sm:pb-20 lg:pb-28")}>
         {steps.map((step, index) => (
           <li
             key={step.title}
-            className="grid grid-cols-[3rem_1fr] gap-y-6 border-t border-line py-10 lg:grid-cols-[5rem_1.2fr_1fr] lg:gap-x-10 lg:py-14"
+            className="grid grid-cols-[2.5rem_1fr] gap-y-5 border-t border-line py-8 sm:grid-cols-[3rem_1fr] sm:gap-y-6 sm:py-10 lg:grid-cols-[5rem_1.2fr_1fr] lg:gap-x-10 lg:py-14"
           >
-            <span className="font-display text-4xl leading-none font-semibold text-accent">
+            <span className="font-display text-3xl leading-none font-semibold text-accent sm:text-4xl">
               {index + 1}
             </span>
             <div>
-              <h2 className="font-display text-2xl font-semibold tracking-tight">
+              <h2 className="font-display text-xl font-semibold tracking-tight sm:text-2xl">
                 {step.title}
               </h2>
-              <p className="mt-3 max-w-[50ch] text-lg leading-relaxed text-ink-soft">
+              <p className="mt-2 max-w-[50ch] text-base leading-relaxed text-ink-soft sm:mt-3 sm:text-lg">
                 {step.body}
               </p>
             </div>
             <div className="col-start-2 lg:col-start-3">
-              <h3 className="text-lg font-semibold">Your part</h3>
-              <p className="mt-2 max-w-[46ch] text-lg leading-relaxed text-ink-soft">
+              <h3 className="text-base font-semibold sm:text-lg">Your part</h3>
+              <p className="mt-1 max-w-[46ch] text-base leading-relaxed text-ink-soft sm:mt-2 sm:text-lg">
                 {step.yourPart}
               </p>
             </div>

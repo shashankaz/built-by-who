@@ -35,20 +35,20 @@ const ServicesPage = () => {
           <div
             className={cn(
               container,
-              "grid gap-12 py-16 lg:grid-cols-[1fr_1.3fr] lg:gap-20 lg:py-24",
+              "grid gap-10 py-12 sm:gap-12 sm:py-16 lg:grid-cols-[1fr_1.3fr] lg:gap-20 lg:py-24",
             )}
           >
             <div>
               <h2 className={heading}>{path.title}</h2>
-              <p className="mt-4 text-lg leading-relaxed text-ink-soft">
+              <p className="mt-3 text-base leading-relaxed text-ink-soft sm:mt-4 sm:text-lg">
                 {path.intro}
               </p>
               <PriceLine price={path.price} timeline={path.timeline} />
-              <div className="mt-8">
+              <div className="mt-6 sm:mt-8">
                 <StartLink kind={path.kind}>{path.action}</StartLink>
               </div>
             </div>
-            <div className="grid gap-10">
+            <div className="grid gap-8 sm:gap-10">
               <ServiceList title="What you get" items={path.includes} />
               <ServiceList
                 title="What we'll need from you"

@@ -43,30 +43,30 @@ const HomePage = () => {
         <div
           className={cn(
             container,
-            "flex flex-col items-center pt-20 text-center sm:pt-24 lg:pt-28",
+            "flex flex-col items-center pt-8 text-center sm:pt-24 lg:pt-28",
           )}
         >
-          <p className="text-lg text-accent-deep sm:text-xl">
+          <p className="text-base text-accent-deep sm:text-xl">
             For small businesses and founders
           </p>
-          <h1 className={cn(pageHeading, "mt-5 lg:text-7xl")}>
+          <h1 className={cn(pageHeading, "mt-3 sm:mt-5 lg:text-7xl")}>
             <span className="md:block">Your website or first product,</span>{" "}
             <span className="md:block">
               built and <span className="text-accent">launched</span>
             </span>
           </h1>
-          <p className="mt-7 max-w-[52ch] text-xl leading-relaxed text-balance text-ink-soft">
+          <p className="mt-5 max-w-[52ch] text-[1.0625rem] leading-relaxed text-balance text-ink-soft sm:mt-7 sm:text-xl">
             Tell us about your business or your idea. We design it, build it and
             put it online. You don&apos;t need to know anything technical.
           </p>
-          <div className="mt-10 flex flex-wrap justify-center gap-3 sm:gap-4">
+          <div className="mt-7 flex flex-wrap justify-center gap-3 sm:mt-10 sm:gap-4">
             <StartLink>Start a project</StartLink>
             <Button href="/services" variant="secondary">
               View services
             </Button>
           </div>
         </div>
-        <div className="relative isolate pt-20 pb-24 lg:pb-28">
+        <div className="relative isolate pt-12 pb-14 sm:pt-20 sm:pb-24 lg:pb-28">
           <HeroRibbon />
           <div className={container}>
             <MessageBoard />
@@ -75,18 +75,18 @@ const HomePage = () => {
       </section>
 
       <section className="border-t border-line">
-        <div className={cn(container, "py-20 lg:py-28")}>
+        <div className={cn(container, "py-14 sm:py-20 lg:py-28")}>
           <h2 className={heading}>Which one sounds like you?</h2>
-          <div className="mt-12 grid gap-14 md:grid-cols-2 md:gap-0 md:divide-x md:divide-line">
+          <div className="mt-8 grid gap-10 sm:mt-12 sm:gap-14 md:grid-cols-2 md:gap-0 md:divide-x md:divide-line">
             {paths.map((path) => (
               <div
                 key={path.kind}
                 className="flex flex-col items-start md:first:pr-10 md:last:pl-10 lg:first:pr-16 lg:last:pl-16"
               >
-                <h3 className="font-display text-2xl font-semibold tracking-tight">
+                <h3 className="font-display text-xl font-semibold tracking-tight sm:text-2xl">
                   {path.title}
                 </h3>
-                <p className="mt-3 mb-6 grow text-lg leading-relaxed text-ink-soft">
+                <p className="mt-2 mb-4 grow text-base leading-relaxed text-ink-soft sm:mt-3 sm:mb-6 sm:text-lg">
                   {path.intro}
                 </p>
                 <TextLink href={`/services#${path.kind}`}>
@@ -102,8 +102,8 @@ const HomePage = () => {
 
       {showWork && (
         <section className="border-t border-line">
-          <div className={cn(container, "py-20 lg:py-28")}>
-            <div className="mb-12 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-4">
+          <div className={cn(container, "py-14 sm:py-20 lg:py-28")}>
+            <div className="mb-8 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3 sm:mb-12 sm:gap-y-4">
               <h2 className={heading}>Things we&apos;ve built</h2>
               <TextLink href="/work">See all our work</TextLink>
             </div>
@@ -113,18 +113,18 @@ const HomePage = () => {
       )}
 
       <section className="border-t border-line">
-        <div className={cn(container, "py-20 lg:py-28")}>
-          <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-4">
+        <div className={cn(container, "py-14 sm:py-20 lg:py-28")}>
+          <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3 sm:gap-y-4">
             <h2 className={heading}>From first message to launch</h2>
             <TextLink href="/process">See how it goes</TextLink>
           </div>
-          <ol className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          <ol className="mt-8 grid gap-5 sm:mt-12 sm:grid-cols-2 sm:gap-8 lg:grid-cols-4">
             {steps.map((step, index) => (
               <li key={step.title} className="flex gap-4 lg:block">
-                <span className="font-display text-3xl leading-none font-semibold text-accent">
+                <span className="font-display text-2xl leading-none font-semibold text-accent sm:text-3xl">
                   {index + 1}
                 </span>
-                <h3 className="font-display text-xl leading-snug font-semibold tracking-tight lg:mt-4">
+                <h3 className="font-display text-lg leading-snug font-semibold tracking-tight sm:text-xl lg:mt-4">
                   {step.title}
                 </h3>
               </li>

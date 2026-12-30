@@ -27,7 +27,7 @@ const WorkPage = () => {
       </PageIntro>
 
       {showWork && (
-        <div className={cn(container, "pb-20 lg:pb-28")}>
+        <div className={cn(container, "pb-14 sm:pb-20 lg:pb-28")}>
           <ProjectGrid projects={projects} />
         </div>
       )}

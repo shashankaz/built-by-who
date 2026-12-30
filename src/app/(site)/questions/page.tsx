@@ -32,16 +32,16 @@ const QuestionsPage = () => {
         If yours isn&apos;t here, get in touch and ask us when we reply.
       </PageIntro>
 
-      <dl className={cn(container, "pb-20 lg:pb-28")}>
+      <dl className={cn(container, "pb-14 sm:pb-20 lg:pb-28")}>
         {questions.map((item) => (
           <div
             key={item.q}
-            className="grid gap-3 border-t border-line py-8 lg:grid-cols-[1fr_1.4fr] lg:gap-16"
+            className="grid gap-2 border-t border-line py-6 sm:gap-3 sm:py-8 lg:grid-cols-[1fr_1.4fr] lg:gap-16"
           >
-            <dt className="font-display text-xl leading-snug font-semibold tracking-tight text-balance">
+            <dt className="font-display text-lg leading-snug font-semibold tracking-tight text-balance sm:text-xl">
               {item.q}
             </dt>
-            <dd className="max-w-[60ch] text-lg leading-relaxed text-ink-soft">
+            <dd className="max-w-[60ch] text-base leading-relaxed text-ink-soft sm:text-lg">
               {item.a}
             </dd>
           </div>
