@@ -1,12 +1,12 @@
+import { getWork } from "@/lib/projects";
 import { siteDescription, siteName, siteUrl } from "@/lib/seo";
-import { showWork } from "@/site";
 
 const baseUrl = siteUrl ?? "";
 
 const workLink = `
 - [Work](${baseUrl}/work): Websites and first products built for small businesses and founders.`;
 
-const content = `# ${siteName}
+const getContent = (showWork: boolean) => `# ${siteName}
 
 > ${siteDescription}
 
@@ -27,7 +27,10 @@ ${siteName} works with two kinds of client: small businesses that need a website
 - [Contact](${baseUrl}/contact): Start a project by answering a few quick questions.
 `;
 
-export const GET = () =>
-  new Response(content, {
+export const GET = async () => {
+  const { showWork } = await getWork();
+
+  return new Response(getContent(showWork), {
     headers: { "Content-Type": "text/plain; charset=utf-8" },
   });
+};

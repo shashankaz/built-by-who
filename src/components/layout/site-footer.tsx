@@ -4,9 +4,11 @@ import { cn } from "cn";
 
 import { container } from "@/components/ui/styles";
 
-import { navLinks } from "@/site";
+import type { NavLink } from "@/site";
 
-export const SiteFooter = () => {
+type SiteFooterProps = { navLinks: NavLink[] };
+
+export const SiteFooter: React.FC<SiteFooterProps> = ({ navLinks }) => {
   return (
     <footer className="overflow-hidden">
       <div

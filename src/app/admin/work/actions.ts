@@ -1,8 +1,9 @@
 "use server";
 
-import { refresh } from "next/cache";
+import { updateTag } from "next/cache";
 
 import { prisma } from "@/lib/prisma";
+import { projectsTag } from "@/lib/projects";
 import {
   projectIdSchema,
   projectSchema,
@@ -28,7 +29,7 @@ export const saveProject = async (values: ProjectValues, id?: string) => {
     return { saved: false };
   }
 
-  refresh();
+  updateTag(projectsTag);
 
   return { saved: true };
 };
@@ -44,7 +45,7 @@ export const deleteProject = async (id: string) => {
     return { deleted: false };
   }
 
-  refresh();
+  updateTag(projectsTag);
 
   return { deleted: true };
 };

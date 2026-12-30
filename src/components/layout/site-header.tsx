@@ -10,13 +10,9 @@ import { StartLink } from "@/components/shared/start-link";
 
 import { NavLinks } from "@/components/layout/nav-links";
 
-import { navLinks } from "@/site";
+import type { NavLink } from "@/site";
 
-const mobileLinks = [
-  { href: "/", label: "Home" },
-  ...navLinks,
-  { href: "/contact", label: "Contact" },
-];
+type SiteHeaderProps = { navLinks: NavLink[] };
 
 const watchScroll = (onChange: () => void) => {
   window.addEventListener("scroll", onChange, { passive: true });
@@ -24,8 +20,14 @@ const watchScroll = (onChange: () => void) => {
   return () => window.removeEventListener("scroll", onChange);
 };
 
-export const SiteHeader = () => {
+export const SiteHeader: React.FC<SiteHeaderProps> = ({ navLinks }) => {
   const pathname = usePathname();
+
+  const mobileLinks = [
+    { href: "/", label: "Home" },
+    ...navLinks,
+    { href: "/contact", label: "Contact" },
+  ];
 
   const isScrolled = useSyncExternalStore(
     watchScroll,
@@ -72,7 +74,7 @@ export const SiteHeader = () => {
             Build by Who
           </Link>
           <div className="flex items-center gap-2 md:gap-8">
-            <NavLinks pathname={pathname} />
+            <NavLinks links={navLinks} pathname={pathname} />
             <div className="hidden min-[360px]:block">
               <StartLink size="small">Contact us</StartLink>
             </div>

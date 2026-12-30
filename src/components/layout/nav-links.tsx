@@ -3,11 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 
-import { navLinks } from "@/site";
+import type { NavLink } from "@/site";
 
-type NavLinksProps = { pathname: string };
+type NavLinksProps = { links: NavLink[]; pathname: string };
 
-export const NavLinks: React.FC<NavLinksProps> = ({ pathname }) => {
+export const NavLinks: React.FC<NavLinksProps> = ({ links, pathname }) => {
   const navRef = useRef<HTMLElement>(null);
   const underlineRef = useRef<HTMLSpanElement>(null);
   const [hovered, setHovered] = useState<string | null>(null);
@@ -49,7 +49,7 @@ export const NavLinks: React.FC<NavLinksProps> = ({ pathname }) => {
       onMouseLeave={() => setHovered(null)}
       className="relative hidden gap-8 md:flex"
     >
-      {navLinks.map(({ href, label }) => (
+      {links.map(({ href, label }) => (
         <Link
           key={href}
           href={href}

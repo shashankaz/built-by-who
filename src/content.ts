@@ -69,15 +69,6 @@ export const paths: Path[] = [
   },
 ];
 
-export type Project = {
-  name: string;
-  summary: string;
-  image: string;
-  url?: string;
-};
-
-export const projects: Project[] = [];
-
 export const steps = [
   {
     title: "You tell us about it",

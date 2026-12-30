@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 
+import { getWork } from "@/lib/projects";
 import { siteUrl } from "@/lib/seo";
-import { showWork } from "@/site";
 
 const workPage: MetadataRoute.Sitemap = [
   {
@@ -11,8 +11,10 @@ const workPage: MetadataRoute.Sitemap = [
   },
 ];
 
-const sitemap = (): MetadataRoute.Sitemap => {
+const sitemap = async (): Promise<MetadataRoute.Sitemap> => {
   if (!siteUrl) return [];
+
+  const { showWork } = await getWork();
 
   return [
     {

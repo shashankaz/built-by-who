@@ -12,9 +12,9 @@ import { TextLink } from "@/components/ui/text-link";
 import { HeroRibbon } from "@/components/home/hero-ribbon";
 import { MessageBoard } from "@/components/home/message-board";
 
-import { paths, projects, steps, thingsWeBuild } from "@/content";
+import { paths, steps, thingsWeBuild } from "@/content";
+import { getWork } from "@/lib/projects";
 import { pageMetadata, siteDescription, siteName, siteUrl } from "@/lib/seo";
-import { showWork } from "@/site";
 
 export const metadata = pageMetadata({
   path: "/",
@@ -22,7 +22,9 @@ export const metadata = pageMetadata({
   description: siteDescription,
 });
 
-const HomePage = () => {
+const HomePage = async () => {
+  const { projects, showWork } = await getWork();
+
   return (
     <>
       {siteUrl && (

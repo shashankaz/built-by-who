@@ -2,7 +2,7 @@ import Image from "next/image";
 
 import { Reminder } from "@/components/ui/reminder";
 
-import type { Project } from "@/content";
+import type { Project } from "@/lib/projects";
 import { showReminders } from "@/site";
 
 type ProjectGridProps = { projects: Project[] };
@@ -20,12 +20,13 @@ export const ProjectGrid: React.FC<ProjectGridProps> = ({ projects }) => {
   return (
     <ul className="grid gap-x-8 gap-y-10 sm:gap-y-14 md:grid-cols-2">
       {projects.map((project) => (
-        <li key={project.name}>
+        <li key={project.id} className="wrap-anywhere">
           <div className="relative aspect-16/10 overflow-hidden rounded-xl border border-line bg-canvas-deep">
             <Image
               src={project.image}
               alt={`Screenshot of ${project.name}`}
               fill
+              unoptimized
               sizes="(min-width: 768px) 50vw, 100vw"
               className="object-cover object-top"
             />

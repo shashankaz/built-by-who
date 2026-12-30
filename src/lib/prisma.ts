@@ -4,7 +4,10 @@ import { PrismaClient } from "@/generated/prisma/client";
 
 const createPrisma = () =>
   new PrismaClient({
-    adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL }),
+    adapter: new PrismaPg({
+      connectionString: process.env.DATABASE_URL,
+      connectionTimeoutMillis: 5000,
+    }),
   });
 
 const globalForPrisma = globalThis as unknown as {
