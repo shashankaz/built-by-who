@@ -16,3 +16,39 @@ model Project {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
+
+model Lead {
+  id          String           @id @default(uuid(7)) @db.Uuid
+  name        String?
+  company     String?
+  email       String?
+  phone       String?
+  kind        String
+  type        String
+  stage       String
+  timing      String
+  status      LeadStatus       @default(NEW)
+  temperature LeadTemperature?
+  value       Int?
+  source      String?
+  notes       String?
+  followUpOn  DateTime?        @db.Date
+  closedAt    DateTime?
+  closeReason String?
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+}
+
+enum LeadStatus {
+  NEW
+  CONTACTED
+  QUOTED
+  WON
+  LOST
+}
+
+enum LeadTemperature {
+  HOT
+  WARM
+  COLD
+}

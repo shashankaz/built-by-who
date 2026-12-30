@@ -7,6 +7,7 @@ import { cn } from "cn";
 import { useForm } from "react-hook-form";
 
 import { Button } from "@/components/ui/button";
+import { fieldClass } from "@/components/ui/styles";
 
 import { saveProject } from "@/app/admin/work/actions";
 import {
@@ -27,9 +28,6 @@ const emptyProject: ProjectValues = {
   image: "",
   url: "",
 };
-
-const fieldClass =
-  "mt-2 w-full rounded-lg border border-ink-soft bg-field px-4 text-lg aria-invalid:border-alert";
 
 export const ProjectForm: React.FC<ProjectFormProps> = ({
   project,

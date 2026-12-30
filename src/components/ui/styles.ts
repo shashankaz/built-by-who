@@ -5,3 +5,6 @@ export const heading =
 
 export const pageHeading =
   "font-display text-4xl leading-[1.06] font-semibold tracking-[-0.03em] text-balance sm:text-6xl sm:leading-[1.04]";
+
+export const fieldClass =
+  "mt-2 w-full rounded-lg border border-ink-soft bg-field px-4 text-lg aria-invalid:border-alert";

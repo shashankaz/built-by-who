@@ -1,21 +1,27 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 
 import { useEnquiry } from "@/components/shared/enquiry-context";
 import { Button } from "@/components/ui/button";
 
-import { enquiryKinds, enquiryQuestions } from "@/content";
+import { sendEnquiry } from "@/app/(site)/contact/actions";
+import {
+  enquiryKinds,
+  enquiryQuestions,
+  type EnquiryQuestion,
+} from "@/content";
+import { isEmail, isPhone } from "@/lib/contact";
 
 type Option = { value: string; label: string };
 
 const questionClass =
   "font-display text-[1.375rem] leading-snug font-semibold tracking-tight outline-none sm:text-3xl sm:leading-[1.2]";
 
-const isEmail = (value: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
-
-const isPhone = (value: string) =>
-  /^\+?[\d\s().-]+$/.test(value) && /^\d{7,15}$/.test(value.replace(/\D/g, ""));
+const errorMessages = {
+  contact: "Check your email or phone number. We need it to reply.",
+  sending: "That didn't send. Check your connection, then try again.",
+};
 
 export const EnquiryForm = () => {
   const { attempt } = useEnquiry();
@@ -26,7 +32,8 @@ const EnquirySteps = () => {
   const { answers, choose, goBack, startAgain } = useEnquiry();
 
   const [sentTo, setSentTo] = useState("");
-  const [error, setError] = useState("");
+  const [error, setError] = useState<keyof typeof errorMessages>();
+  const [isSending, startSending] = useTransition();
 
   const headingRef = useRef<HTMLHeadingElement>(null);
   const shouldFocus = useRef(false);
@@ -56,23 +63,37 @@ const EnquirySteps = () => {
 
   const handleSubmit = (event: React.SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (!kind) return;
+
     const formData = new FormData(event.currentTarget);
     const contact = String(formData.get("contact") ?? "").trim();
 
     if (!isEmail(contact) && !isPhone(contact)) {
-      setError("Check your email or phone number. We need it to reply.");
+      setError("contact");
       return;
     }
 
-    console.log("Enquiry:", {
-      need: kind?.label,
-      ...Object.fromEntries(
-        questions.map(({ id }, index) => [id, answers[index + 1]]),
-      ),
-      contact,
+    const getAnswer = (id: EnquiryQuestion["id"]) =>
+      answers[questions.findIndex((item) => item.id === id) + 1];
+
+    startSending(async () => {
+      const { sent } = await sendEnquiry({
+        kind: kind.value,
+        type: getAnswer("type"),
+        stage: getAnswer("stage"),
+        timing: getAnswer("timing"),
+        contact,
+      }).catch(() => ({ sent: false }));
+
+      startSending(() => {
+        if (sent) {
+          shouldFocus.current = true;
+          setSentTo(contact);
+        } else {
+          setError("sending");
+        }
+      });
     });
-    shouldFocus.current = true;
-    setSentTo(contact);
   };
 
   if (isSent) {
@@ -148,7 +169,7 @@ const EnquirySteps = () => {
               required
               maxLength={200}
               autoComplete="email"
-              aria-invalid={error ? true : undefined}
+              aria-invalid={error === "contact" ? true : undefined}
               aria-describedby={error ? "contact-error" : undefined}
               className="mt-2 h-12 w-full rounded-lg border border-ink-soft bg-field px-4 text-base aria-invalid:border-alert sm:text-lg"
             />
@@ -158,11 +179,13 @@ const EnquirySteps = () => {
               role="alert"
               className="mt-3 w-fit rounded-md bg-field px-3 py-1 text-alert empty:hidden"
             >
-              {error}
+              {error && !isSending && errorMessages[error]}
             </p>
 
             <div className="mt-6">
-              <Button type="submit">Send</Button>
+              <Button type="submit" disabled={isSending}>
+                {isSending ? "Sending..." : "Send"}
+              </Button>
             </div>
           </form>
         )}
@@ -172,7 +195,8 @@ const EnquirySteps = () => {
         <button
           type="button"
           onClick={handleBack}
-          className="mt-8 cursor-pointer font-medium underline decoration-2 underline-offset-4"
+          disabled={isSending}
+          className="mt-8 cursor-pointer font-medium underline decoration-2 underline-offset-4 disabled:cursor-wait disabled:opacity-70"
         >
           Back
         </button>

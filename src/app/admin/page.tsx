@@ -13,6 +13,15 @@ const AdminPage = () => {
       <h1 className={heading}>What do you want to manage?</h1>
       <div className="mt-10 border-t border-line pt-8">
         <h2 className="font-display text-xl font-semibold tracking-tight">
+          Leads
+        </h2>
+        <p className="mt-1.5 mb-4 text-lg text-ink-soft">
+          See who got in touch, rate them and close them.
+        </p>
+        <TextLink href="/admin/leads">See leads</TextLink>
+      </div>
+      <div className="mt-10 border-t border-line pt-8">
+        <h2 className="font-display text-xl font-semibold tracking-tight">
           Work
         </h2>
         <p className="mt-1.5 mb-4 text-lg text-ink-soft">
