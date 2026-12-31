@@ -46,6 +46,15 @@ const AdminPage = () => {
         </p>
         <TextLink href="/admin/tools">Manage tools</TextLink>
       </div>
+      <div className="mt-10 border-t border-line pt-8">
+        <h2 className="font-display text-xl font-semibold tracking-tight">
+          Services
+        </h2>
+        <p className="mt-1.5 mb-4 text-lg text-ink-soft">
+          Add, edit and delete the services on the home and services pages.
+        </p>
+        <TextLink href="/admin/services">Manage services</TextLink>
+      </div>
     </>
   );
 };

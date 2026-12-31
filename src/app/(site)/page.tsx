@@ -3,6 +3,7 @@ import { cn } from "cn";
 import { ContactBand } from "@/components/shared/contact-band";
 import { JsonLd } from "@/components/shared/json-ld";
 import { ProjectGrid } from "@/components/shared/project-grid";
+import { ServicesOverview } from "@/components/shared/services-overview";
 import { StartLink } from "@/components/shared/start-link";
 import { Button } from "@/components/ui/button";
 import { RotatingText } from "@/components/ui/rotating-text";
@@ -101,6 +102,10 @@ const HomePage = async () => {
           </div>
         </div>
       </section>
+
+      <ServicesOverview>
+        <TextLink href="/services">See our services</TextLink>
+      </ServicesOverview>
 
       {showWork && (
         <section className="border-t border-line">

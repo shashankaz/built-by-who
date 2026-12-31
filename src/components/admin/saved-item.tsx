@@ -3,10 +3,12 @@
 import { useState, useTransition } from "react";
 import Image from "next/image";
 
+import { cn } from "cn";
+
 import { Button } from "@/components/ui/button";
 
 type SavedItemProps = {
-  item: { name: string; summary: string; image: string; url: string };
+  item: { name: string; summary: string; image?: string; url?: string };
   noun: string;
   label?: string;
   onDelete: () => Promise<{ deleted: boolean }>;
@@ -37,16 +39,23 @@ export const SavedItem: React.FC<SavedItemProps> = ({
   }
 
   return (
-    <li className="grid gap-5 py-8 sm:grid-cols-[12rem_1fr] sm:gap-6">
-      <div className="relative aspect-16/10 overflow-hidden rounded-lg border border-line bg-canvas-deep">
-        <Image
-          src={item.image}
-          alt={`Screenshot of ${item.name}`}
-          fill
-          unoptimized
-          className="object-cover object-top"
-        />
-      </div>
+    <li
+      className={cn(
+        "grid gap-5 py-8 sm:gap-6",
+        item.image && "sm:grid-cols-[12rem_1fr]",
+      )}
+    >
+      {item.image && (
+        <div className="relative aspect-16/10 overflow-hidden rounded-lg border border-line bg-canvas-deep">
+          <Image
+            src={item.image}
+            alt={`Screenshot of ${item.name}`}
+            fill
+            unoptimized
+            className="object-cover object-top"
+          />
+        </div>
+      )}
       <div className="min-w-0">
         <h3 className="font-display text-xl font-semibold tracking-tight wrap-break-word">
           {item.name}

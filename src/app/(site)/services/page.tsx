@@ -1,6 +1,7 @@
 import { cn } from "cn";
 
 import { ContactBand } from "@/components/shared/contact-band";
+import { ServicesOverview } from "@/components/shared/services-overview";
 import { StartLink } from "@/components/shared/start-link";
 import { PageIntro } from "@/components/ui/page-intro";
 import { container, heading } from "@/components/ui/styles";
@@ -22,9 +23,11 @@ const ServicesPage = () => {
   return (
     <>
       <PageIntro title="We get businesses and ideas online">
-        There are two ways to work with us. Both cover the design, the build and
-        the launch.
+        Here&apos;s what we offer, and the two ways to work with us. Both cover
+        the design, the build and the launch.
       </PageIntro>
+
+      <ServicesOverview />
 
       {paths.map((path) => (
         <section
