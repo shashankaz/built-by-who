@@ -47,7 +47,7 @@ export const NavLinks: React.FC<NavLinksProps> = ({ links, pathname }) => {
       ref={navRef}
       aria-label="Main"
       onMouseLeave={() => setHovered(null)}
-      className="relative hidden gap-8 md:flex"
+      className="relative hidden gap-5 md:flex lg:gap-8"
     >
       {links.map(({ href, label }) => (
         <Link

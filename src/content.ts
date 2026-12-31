@@ -19,11 +19,35 @@ export type Path = {
   action: string;
 };
 
+export type Package = {
+  name: string;
+  audience: string;
+  includes: string[];
+  action: string;
+  kind: EnquiryKind;
+};
+
+export type PricingDetail = { title: string; body: string };
+
 export const thingsWeBuild = [
   "website",
   "first product",
   "online store",
   "mobile app",
+];
+
+const websiteIncludes = [
+  "A website designed around what you sell",
+  "Your own domain and business email",
+  "An easy way for customers to call, book or message you",
+  "Google Search and Maps set up",
+];
+
+const productIncludes = [
+  "Help choosing what goes in version one and what can wait",
+  "Design and development of a working app",
+  "Sign-ups, payments and analytics where you need them",
+  "A launch, so real people can start using it",
 ];
 
 export const paths: Path[] = [
@@ -32,12 +56,7 @@ export const paths: Path[] = [
     title: "I have a business",
     intro:
       "You have customers, but no website, or one you'd rather they didn't see.",
-    includes: [
-      "A website designed around what you sell",
-      "Your own domain and business email",
-      "An easy way for customers to call, book or message you",
-      "Google Search and Maps set up",
-    ],
+    includes: websiteIncludes,
     needs: [
       "What you sell and who usually buys it",
       "Your logo and photos, if you have them",
@@ -52,12 +71,7 @@ export const paths: Path[] = [
     title: "I have an idea",
     intro:
       "You know what should exist. You need a first version that people can use.",
-    includes: [
-      "Help choosing what goes in version one and what can wait",
-      "Design and development of a working app",
-      "Sign-ups, payments and analytics where you need them",
-      "A launch, so real people can start using it",
-    ],
+    includes: productIncludes,
     needs: [
       "The problem you want to solve, and who has it",
       "Any sketches, notes or examples you like",
@@ -66,6 +80,75 @@ export const paths: Path[] = [
     price: null,
     timeline: null,
     action: "Build my product",
+  },
+];
+
+export const packagePrice = "Price after discussion";
+
+export const packages: Package[] = [
+  {
+    name: "Business website",
+    audience: "For a business that customers should be able to find online.",
+    includes: websiteIncludes,
+    action: "Get my business online",
+    kind: "website",
+  },
+  {
+    name: "First product",
+    audience: "For a founder who needs a first version (MVP) people can use.",
+    includes: productIncludes,
+    action: "Build my product",
+    kind: "product",
+  },
+  {
+    name: "Automation",
+    audience: "For a team that loses hours to the same jobs every week.",
+    includes: [
+      "Help choosing which jobs are worth automating",
+      "Custom n8n workflows built around how you work",
+      "Connections between the apps you already use",
+      "Testing before it goes live, and a walkthrough after",
+    ],
+    action: "Automate my work",
+    kind: "unsure",
+  },
+];
+
+export const packageOptions: PricingDetail[] = [
+  {
+    title: "Online payments",
+    body: "Let customers pay on your website or in your app.",
+  },
+  {
+    title: "Bookings",
+    body: "Let customers pick a time without calling you first.",
+  },
+  {
+    title: "An automation",
+    body: "Add an n8n workflow to a website or product, so new enquiries and orders go where you need them.",
+  },
+  {
+    title: "Work after launch",
+    body: "Keep us on for changes and new features once you're live.",
+  },
+];
+
+export const priceFactors: PricingDetail[] = [
+  {
+    title: "How much there is to build",
+    body: "The number of pages, features or workflows, and how much of it is custom.",
+  },
+  {
+    title: "What it has to connect to",
+    body: "Payments, bookings, email and any other software you already use.",
+  },
+  {
+    title: "What you already have",
+    body: "A logo, photos, text or designs that are ready to use mean less for us to make.",
+  },
+  {
+    title: "When you need it",
+    body: "A fixed launch date can change how we plan the work.",
   },
 ];
 

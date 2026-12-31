@@ -42,6 +42,11 @@ const sitemap = async (): Promise<MetadataRoute.Sitemap> => {
     ...(showWork ? workPage : []),
     ...(showTools ? toolsPage : []),
     {
+      url: `${siteUrl}/pricing`,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
       url: `${siteUrl}/process`,
       changeFrequency: "yearly",
       priority: 0.6,

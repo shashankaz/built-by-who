@@ -26,6 +26,7 @@ ${siteName} works with two kinds of client: small businesses that need a website
 
 - [Home](${baseUrl}/): What ${siteName} does and who it is for.
 - [Services](${baseUrl}/services): What a website or an MVP includes, and what is needed from the client.${showWork ? workLink : ""}${showTools ? toolsLink : ""}
+- [Pricing](${baseUrl}/pricing): What each package includes, what can be added and what the price depends on. Prices are agreed after a discussion.
 - [How it goes](${baseUrl}/process): The four steps from first message to launch.
 - [Questions](${baseUrl}/questions): Answers on rough ideas, what an MVP is, changing your mind partway, who owns the code and what happens after launch.
 - [Contact](${baseUrl}/contact): Start a project by answering a few quick questions.

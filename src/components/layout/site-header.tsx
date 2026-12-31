@@ -73,7 +73,7 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({ navLinks }) => {
           >
             Build by Who
           </Link>
-          <div className="flex items-center gap-2 md:gap-8">
+          <div className="flex items-center gap-2 md:gap-5 lg:gap-8">
             <NavLinks links={navLinks} pathname={pathname} />
             <div className="hidden min-[360px]:block">
               <StartLink size="small">Contact us</StartLink>
