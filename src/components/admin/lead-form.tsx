@@ -67,8 +67,7 @@ export const LeadForm: React.FC<LeadFormProps> = ({
         startSaving(() => onSaved());
       } else {
         setError("root", {
-          message:
-            "That didn't save. Check your connection and the database, then try again.",
+          message: "That didn't save. Please try again.",
         });
       }
     });

@@ -51,8 +51,7 @@ export const LeadChoice: React.FC<LeadChoiceProps> = ({
         ))}
       </div>
       <p role="alert" className="mt-2 text-alert empty:hidden">
-        {hasFailed &&
-          "That didn't save. Check the database is running, then try again."}
+        {hasFailed && "That didn't save. Please try again."}
       </p>
     </div>
   );

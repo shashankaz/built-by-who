@@ -4,6 +4,7 @@ import { refresh } from "next/cache";
 
 import type { Prisma } from "@/generated/prisma/client";
 import { prisma } from "@/lib/prisma";
+import { requireSession } from "@/lib/session";
 import {
   closeReasonSchema,
   leadDetailsSchema,
@@ -15,6 +16,8 @@ import {
 } from "@/schemas/lead";
 
 const updateLead = async (id: string, data: Prisma.LeadUpdateInput) => {
+  await requireSession();
+
   const leadId = leadIdSchema.safeParse(id);
   if (!leadId.success) return { saved: false };
 

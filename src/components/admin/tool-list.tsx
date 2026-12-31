@@ -1,11 +1,10 @@
-import { connection } from "next/server";
-
 import { ToolItem } from "@/components/admin/tool-item";
 
 import { prisma } from "@/lib/prisma";
+import { requireSession } from "@/lib/session";
 
 export const ToolList = async () => {
-  await connection();
+  await requireSession();
   const tools = await prisma.tool.findMany({
     orderBy: { createdAt: "desc" },
     select: {

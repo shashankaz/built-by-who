@@ -86,7 +86,7 @@ export const SavedItem: React.FC<SavedItemProps> = ({
             <p role="alert" className="mt-3 text-alert empty:hidden">
               {deleteFailed &&
                 !isDeleting &&
-                "That didn't delete. Check the database is running, then try again."}
+                "That didn't delete. Please try again."}
             </p>
           </div>
         ) : (

@@ -58,8 +58,7 @@ export const ProjectForm: React.FC<ProjectFormProps> = ({
         startSaving(() => onSaved(values.name));
       } else {
         setError("root", {
-          message:
-            "That didn't save. Check your connection and the database, then try again.",
+          message: "That didn't save. Please try again.",
         });
       }
     });

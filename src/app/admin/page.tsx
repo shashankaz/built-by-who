@@ -1,7 +1,10 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 
 import { heading } from "@/components/ui/styles";
 import { TextLink } from "@/components/ui/text-link";
+
+import { SignedInAs } from "@/components/admin/signed-in-as";
 
 export const metadata: Metadata = {
   title: "Admin",
@@ -11,6 +14,11 @@ const AdminPage = () => {
   return (
     <>
       <h1 className={heading}>What do you want to manage?</h1>
+      <p className="mt-4 text-lg wrap-break-word text-ink-soft">
+        <Suspense fallback="Loading...">
+          <SignedInAs />
+        </Suspense>
+      </p>
       <div className="mt-10 border-t border-line pt-8">
         <h2 className="font-display text-xl font-semibold tracking-tight">
           Leads

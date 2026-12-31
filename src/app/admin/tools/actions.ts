@@ -3,10 +3,13 @@
 import { updateTag } from "next/cache";
 
 import { prisma } from "@/lib/prisma";
+import { requireSession } from "@/lib/session";
 import { toolsTag } from "@/lib/tools";
 import { toolIdSchema, toolSchema, type ToolValues } from "@/schemas/tool";
 
 export const saveTool = async (values: ToolValues, id?: string) => {
+  await requireSession();
+
   const tool = toolSchema.safeParse(values);
   const toolId = toolIdSchema.optional().safeParse(id);
 
@@ -31,6 +34,8 @@ export const saveTool = async (values: ToolValues, id?: string) => {
 };
 
 export const deleteTool = async (id: string) => {
+  await requireSession();
+
   const toolId = toolIdSchema.safeParse(id);
   if (!toolId.success) return { deleted: false };
 

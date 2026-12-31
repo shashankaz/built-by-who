@@ -1,11 +1,10 @@
-import { connection } from "next/server";
-
 import { ProjectItem } from "@/components/admin/project-item";
 
 import { prisma } from "@/lib/prisma";
+import { requireSession } from "@/lib/session";
 
 export const ProjectList = async () => {
-  await connection();
+  await requireSession();
   const projects = await prisma.project.findMany({
     orderBy: { createdAt: "desc" },
     select: { id: true, name: true, summary: true, image: true, url: true },

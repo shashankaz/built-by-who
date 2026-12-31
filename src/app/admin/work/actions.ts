@@ -4,6 +4,7 @@ import { updateTag } from "next/cache";
 
 import { prisma } from "@/lib/prisma";
 import { projectsTag } from "@/lib/projects";
+import { requireSession } from "@/lib/session";
 import {
   projectIdSchema,
   projectSchema,
@@ -11,6 +12,8 @@ import {
 } from "@/schemas/project";
 
 export const saveProject = async (values: ProjectValues, id?: string) => {
+  await requireSession();
+
   const project = projectSchema.safeParse(values);
   const projectId = projectIdSchema.optional().safeParse(id);
 
@@ -35,6 +38,8 @@ export const saveProject = async (values: ProjectValues, id?: string) => {
 };
 
 export const deleteProject = async (id: string) => {
+  await requireSession();
+
   const projectId = projectIdSchema.safeParse(id);
   if (!projectId.success) return { deleted: false };
 

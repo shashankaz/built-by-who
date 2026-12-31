@@ -31,9 +31,7 @@ export const LeadOutcome: React.FC<LeadOutcomeProps> = ({ lead }) => {
 
   const failure = (
     <p role="alert" className="mt-3 text-alert empty:hidden">
-      {hasFailed &&
-        !isSaving &&
-        "That didn't save. Check the database is running, then try again."}
+      {hasFailed && !isSaving && "That didn't save. Please try again."}
     </p>
   );
 

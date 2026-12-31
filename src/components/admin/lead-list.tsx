@@ -1,10 +1,9 @@
-import { connection } from "next/server";
-
 import { Button } from "@/components/ui/button";
 
 import { LeadItem } from "@/components/admin/lead-item";
 
 import { prisma } from "@/lib/prisma";
+import { requireSession } from "@/lib/session";
 import { isClosed, temperatures, type SavedLead } from "@/schemas/lead";
 
 type LeadListProps = {
@@ -44,7 +43,7 @@ export const LeadList: React.FC<LeadListProps> = async ({ searchParams }) => {
   const { view } = await searchParams;
   const currentView = views.find(({ value }) => value === view) ?? views[0];
 
-  await connection();
+  await requireSession();
   const leads = await prisma.lead.findMany({ orderBy: { createdAt: "desc" } });
 
   if (leads.length === 0) {
