@@ -5,14 +5,18 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 
 import { getWork } from "@/lib/projects";
+import { getTools } from "@/lib/tools";
 import { getNavLinks } from "@/site";
 
 type SiteShellProps = { children: React.ReactNode };
 
 export const SiteShell: React.FC<SiteShellProps> = async ({ children }) => {
-  const { showWork } = await getWork();
+  const [{ showWork }, { showTools }] = await Promise.all([
+    getWork(),
+    getTools(),
+  ]);
 
-  const navLinks = getNavLinks(showWork);
+  const navLinks = getNavLinks({ showWork, showTools });
 
   return (
     <EnquiryProvider>

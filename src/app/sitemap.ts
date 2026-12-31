@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 
 import { getWork } from "@/lib/projects";
 import { siteUrl } from "@/lib/seo";
+import { getTools } from "@/lib/tools";
 
 const workPage: MetadataRoute.Sitemap = [
   {
@@ -11,10 +12,21 @@ const workPage: MetadataRoute.Sitemap = [
   },
 ];
 
+const toolsPage: MetadataRoute.Sitemap = [
+  {
+    url: `${siteUrl}/tools`,
+    changeFrequency: "weekly",
+    priority: 0.7,
+  },
+];
+
 const sitemap = async (): Promise<MetadataRoute.Sitemap> => {
   if (!siteUrl) return [];
 
-  const { showWork } = await getWork();
+  const [{ showWork }, { showTools }] = await Promise.all([
+    getWork(),
+    getTools(),
+  ]);
 
   return [
     {
@@ -28,6 +40,7 @@ const sitemap = async (): Promise<MetadataRoute.Sitemap> => {
       priority: 0.9,
     },
     ...(showWork ? workPage : []),
+    ...(showTools ? toolsPage : []),
     {
       url: `${siteUrl}/process`,
       changeFrequency: "yearly",

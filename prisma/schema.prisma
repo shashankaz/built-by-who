@@ -17,6 +17,17 @@ model Project {
   updatedAt DateTime @updatedAt
 }
 
+model Tool {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  name      String
+  summary   String
+  kind      ToolKind
+  image     String
+  url       String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
 model Lead {
   id          String           @id @default(uuid(7)) @db.Uuid
   name        String?
@@ -51,4 +62,9 @@ enum LeadTemperature {
   HOT
   WARM
   COLD
+}
+
+enum ToolKind {
+  SITE
+  DOWNLOAD
 }

@@ -1,12 +1,16 @@
 import { getWork } from "@/lib/projects";
 import { siteDescription, siteName, siteUrl } from "@/lib/seo";
+import { getTools } from "@/lib/tools";
 
 const baseUrl = siteUrl ?? "";
 
 const workLink = `
 - [Work](${baseUrl}/work): Websites and first products built for small businesses and founders.`;
 
-const getContent = (showWork: boolean) => `# ${siteName}
+const toolsLink = `
+- [Tools](${baseUrl}/tools): Sites to open in the browser and tools to download, shared with the ${siteName} community.`;
+
+const getContent = (showWork: boolean, showTools: boolean) => `# ${siteName}
 
 > ${siteDescription}
 
@@ -21,16 +25,19 @@ ${siteName} works with two kinds of client: small businesses that need a website
 ## Pages
 
 - [Home](${baseUrl}/): What ${siteName} does and who it is for.
-- [Services](${baseUrl}/services): What a website or an MVP includes, and what is needed from the client.${showWork ? workLink : ""}
+- [Services](${baseUrl}/services): What a website or an MVP includes, and what is needed from the client.${showWork ? workLink : ""}${showTools ? toolsLink : ""}
 - [How it goes](${baseUrl}/process): The four steps from first message to launch.
 - [Questions](${baseUrl}/questions): Answers on rough ideas, what an MVP is, changing your mind partway, who owns the code and what happens after launch.
 - [Contact](${baseUrl}/contact): Start a project by answering a few quick questions.
 `;
 
 export const GET = async () => {
-  const { showWork } = await getWork();
+  const [{ showWork }, { showTools }] = await Promise.all([
+    getWork(),
+    getTools(),
+  ]);
 
-  return new Response(getContent(showWork), {
+  return new Response(getContent(showWork, showTools), {
     headers: { "Content-Type": "text/plain; charset=utf-8" },
   });
 };
