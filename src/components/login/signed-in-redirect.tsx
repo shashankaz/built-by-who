@@ -6,7 +6,7 @@ export const SignedInRedirect = async () => {
   const session = await getSession();
 
   if (session) {
-    redirect("/admin");
+    redirect("/admin/leads");
   }
 
   return null;

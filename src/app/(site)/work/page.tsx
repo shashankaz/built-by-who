@@ -3,66 +3,62 @@ import Link from "next/link";
 
 import { cn } from "cn";
 
-import { ProjectGrid } from "@/components/shared/project-grid";
 import { PageIntro } from "@/components/ui/page-intro";
-import { container, heading, lead } from "@/components/ui/styles";
+import { container, lead } from "@/components/ui/styles";
 
-import { sampleLabel } from "@/content/pages";
 import { conceptLabel } from "@/content/work";
-import { getCopy, getSites } from "@/lib/content";
-import { getClientWork, getSampleWork } from "@/lib/projects";
+import { getCopy } from "@/lib/content";
+import { getPublishedWork } from "@/lib/projects";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   path: "/work",
   title: "Our work",
   description:
-    "Five websites we designed and built from an empty page: a soda, a burger place, a mountain hotel, a café and a T-shirt brand.",
+    "Concept websites we designed and built from an empty page. Open any one to see how it was made, then open the live site.",
 });
 
 const WorkPage = async () => {
-  const [copy, sites, samples, projects] = await Promise.all([
-    getCopy(),
-    getSites(),
-    getSampleWork(),
-    getClientWork(),
-  ]);
+  const [copy, work] = await Promise.all([getCopy(), getPublishedWork()]);
 
   return (
     <>
       <PageIntro title={copy["work.title"]}>{copy["work.body"]}</PageIntro>
 
       <ul>
-        {sites.map((site, index) => (
+        {work.map((item, index) => (
           <li
-            key={site.slug}
+            key={item.slug}
             style={{
-              backgroundColor: site.colours.back,
-              color: site.colours.text,
+              backgroundColor: item.colours.back,
+              color: item.colours.text,
             }}
           >
             <Link
-              href={`/work/${site.slug}`}
+              href={`/work/${item.slug}`}
               className={cn(
                 container,
                 "group grid gap-9 py-14 sm:py-20 lg:grid-cols-[1fr_1.7fr] lg:items-center lg:gap-16 lg:py-28",
               )}
             >
               <div>
-                <p className="font-semibold">{conceptLabel}</p>
+                <p className="font-semibold">
+                  {item.kind === "SAMPLE" ? conceptLabel : copy["work.clients"]}
+                </p>
                 <h2 className="mt-3 font-display text-6xl leading-none sm:text-7xl">
-                  {site.name}
+                  {item.name}
                 </h2>
-                <p className={cn(lead, "mt-4 max-w-[28ch]")}>{site.line}</p>
+                <p className={cn(lead, "mt-4 max-w-[28ch]")}>{item.line}</p>
                 <p className="mt-7 w-fit text-lg font-semibold underline decoration-current/40 decoration-2 underline-offset-[6px] group-hover:decoration-current">
                   See how we built it
                 </p>
               </div>
               <div className="relative aspect-[1.6] overflow-hidden rounded-[3px] shadow-lift">
                 <Image
-                  src={`/work/${site.slug}/poster.webp`}
-                  alt={`The first screen of the ${site.name} site`}
+                  src={item.image}
+                  alt={`The first screen of the ${item.name} site`}
                   fill
+                  unoptimized={item.image.startsWith("https://")}
                   sizes="(min-width: 1024px) 60vw, 100vw"
                   priority={index === 0}
                   className="object-cover transition-transform duration-700 ease-settle motion-safe:group-hover:scale-[1.02]"
@@ -72,24 +68,6 @@ const WorkPage = async () => {
           </li>
         ))}
       </ul>
-
-      {samples.length > 0 && (
-        <section className={cn(container, "py-20 sm:py-28 lg:py-36")}>
-          <h2 className={cn(heading, "mb-10 sm:mb-14")}>
-            {copy["work.samples"]}
-          </h2>
-          <ProjectGrid projects={samples} label={sampleLabel} />
-        </section>
-      )}
-
-      {projects.length > 0 && (
-        <section className={cn(container, "py-20 sm:py-28 lg:py-36")}>
-          <h2 className={cn(heading, "mb-10 sm:mb-14")}>
-            {copy["work.clients"]}
-          </h2>
-          <ProjectGrid projects={projects} />
-        </section>
-      )}
     </>
   );
 };

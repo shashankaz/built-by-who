@@ -24,6 +24,10 @@ export const privacy = {
       body: "It’s a separate site, and it opens only when you press its button. To make your portrait, it sends your photo to its own server and sets a cookie so you can find your portraits again. Use a photo you’re happy to upload.",
     },
     {
+      title: "MD Reader",
+      body: "It’s a separate site, and it opens only when you press its button. It reads the notes and PDFs you open inside your browser, and it sends nothing to us.",
+    },
+    {
       title: "Having your details deleted",
       body: "Send us an enquiry or a message with the email or phone number you used, and we’ll delete what we have.",
     },

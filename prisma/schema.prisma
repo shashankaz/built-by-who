@@ -8,17 +8,36 @@ datasource db {
 }
 
 model Project {
-  id        String      @id @default(uuid(7)) @db.Uuid
-  name      String
-  summary   String
-  image     String
-  imageTwo  String?
-  url       String?
-  kind      ProjectKind @default(CLIENT)
-  published Boolean     @default(true)
-  sortOrder Int         @default(0)
-  createdAt DateTime    @default(now())
-  updatedAt DateTime    @updatedAt
+  id           String      @id @default(uuid(7)) @db.Uuid
+  slug         String      @unique
+  name         String
+  summary      String
+  line         String      @default("")
+  what         String      @default("")
+  image        String
+  imageTwo     String?
+  video        String?
+  videoSmall   String?
+  deskOne      String?
+  deskTwo      String?
+  phoneOne     String?
+  phoneTwo     String?
+  phoneThree   String?
+  colourBack   String      @default("#1c1c1c")
+  colourText   String      @default("#f4f0ea")
+  idea         String?
+  hardOneTitle String?
+  hardOneBody  String?
+  hardTwoTitle String?
+  hardTwoBody  String?
+  phoneNote    String?
+  madeWith     String?
+  url          String?
+  kind         ProjectKind @default(CLIENT)
+  published    Boolean     @default(true)
+  sortOrder    Int         @default(0)
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
 }
 
 model Service {

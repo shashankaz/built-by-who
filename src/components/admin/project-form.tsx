@@ -4,14 +4,15 @@ import { useId, useTransition } from "react";
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { cn } from "cn";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 
 import { Button } from "@/components/ui/button";
 import { fieldClass } from "@/components/ui/styles";
 
+import { MediaPreview } from "@/components/admin/media-preview";
+
 import { saveProject } from "@/app/admin/work/actions";
 import {
-  projectKinds,
   projectSchema,
   type ProjectInput,
   type ProjectValues,
@@ -26,14 +27,15 @@ type ProjectFormProps = {
 
 const emptyProject: ProjectInput = {
   name: "",
-  summary: "",
+  line: "",
   image: "",
-  imageTwo: "",
+  video: "",
   url: "",
-  kind: "SAMPLE",
   published: true,
-  sortOrder: 0,
 };
+
+const mediaHint =
+  "An https:// address, or a file in the public folder, like /work/inkora/poster.webp.";
 
 export const ProjectForm: React.FC<ProjectFormProps> = ({
   project,
@@ -46,11 +48,16 @@ export const ProjectForm: React.FC<ProjectFormProps> = ({
     register,
     handleSubmit,
     setError,
+    control,
     formState: { errors },
   } = useForm<ProjectInput, unknown, ProjectValues>({
     resolver: zodResolver(projectSchema),
     defaultValues: project ?? emptyProject,
   });
+
+  const name = useWatch({ control, name: "name" });
+  const image = useWatch({ control, name: "image" });
+  const video = useWatch({ control, name: "video" });
 
   const [isSaving, startSaving] = useTransition();
 
@@ -90,52 +97,29 @@ export const ProjectForm: React.FC<ProjectFormProps> = ({
       </div>
 
       <div>
-        <label htmlFor={`${id}-summary`} className="font-medium">
-          Summary
+        <label htmlFor={`${id}-line`} className="font-medium">
+          Short line
         </label>
-        <textarea
-          {...register("summary")}
-          id={`${id}-summary`}
-          rows={4}
+        <input
+          {...register("line")}
+          id={`${id}-line`}
+          type="text"
           required
-          aria-invalid={Boolean(errors.summary)}
-          aria-describedby={`${id}-summary-hint ${id}-summary-error`}
-          className={cn(fieldClass, "py-3")}
-        />
-        <p id={`${id}-summary-hint`} className="mt-1.5 text-ink-soft">
-          One or two sentences on what it is and who it’s for.
-        </p>
-        <p
-          id={`${id}-summary-error`}
-          className="mt-1.5 text-alert empty:hidden"
-        >
-          {errors.summary?.message}
-        </p>
-      </div>
-
-      <div>
-        <label htmlFor={`${id}-kind`} className="font-medium">
-          Kind
-        </label>
-        <select
-          {...register("kind")}
-          id={`${id}-kind`}
+          aria-invalid={Boolean(errors.line)}
+          aria-describedby={`${id}-line-hint ${id}-line-error`}
           className={cn(fieldClass, "h-12")}
-        >
-          {projectKinds.map(({ value, label }) => (
-            <option key={value} value={value}>
-              {label}
-            </option>
-          ))}
-        </select>
-        <p className="mt-1.5 text-ink-soft">
-          Samples always say they are ours, not a client.
+        />
+        <p id={`${id}-line-hint`} className="mt-1.5 text-ink-soft">
+          Shown under the name on the work page.
+        </p>
+        <p id={`${id}-line-error`} className="mt-1.5 text-alert empty:hidden">
+          {errors.line?.message}
         </p>
       </div>
 
       <div>
         <label htmlFor={`${id}-image`} className="font-medium">
-          Screenshot
+          Poster
         </label>
         <input
           {...register("image")}
@@ -147,8 +131,7 @@ export const ProjectForm: React.FC<ProjectFormProps> = ({
           className={cn(fieldClass, "h-12")}
         />
         <p id={`${id}-image-hint`} className="mt-1.5 text-ink-soft">
-          An https:// address, or a file in the public folder, like
-          /work/cafe.png.
+          {mediaHint}
         </p>
         <p id={`${id}-image-error`} className="mt-1.5 text-alert empty:hidden">
           {errors.image?.message}
@@ -156,61 +139,53 @@ export const ProjectForm: React.FC<ProjectFormProps> = ({
       </div>
 
       <div>
-        <label htmlFor={`${id}-image-two`} className="font-medium">
-          Second screenshot (optional)
+        <label htmlFor={`${id}-video`} className="font-medium">
+          Video (optional)
         </label>
         <input
-          {...register("imageTwo")}
-          id={`${id}-image-two`}
+          {...register("video")}
+          id={`${id}-video`}
           type="text"
-          aria-invalid={Boolean(errors.imageTwo)}
-          aria-describedby={`${id}-image-two-error`}
+          aria-invalid={Boolean(errors.video)}
+          aria-describedby={`${id}-video-hint ${id}-video-error`}
           className={cn(fieldClass, "h-12")}
         />
-        <p
-          id={`${id}-image-two-error`}
-          className="mt-1.5 text-alert empty:hidden"
-        >
-          {errors.imageTwo?.message}
+        <p id={`${id}-video-hint`} className="mt-1.5 text-ink-soft">
+          Leave this empty until a clip exists. The case study then shows the
+          poster instead of a player.
+        </p>
+        <p id={`${id}-video-error`} className="mt-1.5 text-alert empty:hidden">
+          {errors.video?.message}
         </p>
       </div>
 
+      <MediaPreview
+        image={image}
+        video={video}
+        alt={
+          (name ?? "").trim()
+            ? `Poster for ${(name ?? "").trim()}`
+            : "Poster preview"
+        }
+      />
+
       <div>
         <label htmlFor={`${id}-url`} className="font-medium">
-          Link (optional)
+          Live site (optional)
         </label>
         <input
           {...register("url")}
           id={`${id}-url`}
           type="text"
           aria-invalid={Boolean(errors.url)}
-          aria-describedby={`${id}-url-error`}
+          aria-describedby={`${id}-url-hint ${id}-url-error`}
           className={cn(fieldClass, "h-12")}
         />
+        <p id={`${id}-url-hint`} className="mt-1.5 text-ink-soft">
+          The “Open the site” button appears once this is filled in.
+        </p>
         <p id={`${id}-url-error`} className="mt-1.5 text-alert empty:hidden">
           {errors.url?.message}
-        </p>
-      </div>
-
-      <div>
-        <label htmlFor={`${id}-order`} className="font-medium">
-          Order
-        </label>
-        <input
-          {...register("sortOrder")}
-          id={`${id}-order`}
-          type="number"
-          min={0}
-          max={999}
-          aria-invalid={Boolean(errors.sortOrder)}
-          aria-describedby={`${id}-order-hint ${id}-order-error`}
-          className={cn(fieldClass, "h-12")}
-        />
-        <p id={`${id}-order-hint`} className="mt-1.5 text-ink-soft">
-          Smaller numbers show first.
-        </p>
-        <p id={`${id}-order-error`} className="mt-1.5 text-alert empty:hidden">
-          {errors.sortOrder?.message}
         </p>
       </div>
 
@@ -225,7 +200,7 @@ export const ProjectForm: React.FC<ProjectFormProps> = ({
 
       <div className="flex flex-wrap gap-3">
         <Button type="submit" disabled={isSaving}>
-          {isSaving ? "Saving..." : project ? "Save changes" : "Add project"}
+          {isSaving ? "Saving..." : project ? "Save changes" : "Add sample"}
         </Button>
         {onCancel && (
           <Button variant="secondary" onClick={onCancel} disabled={isSaving}>

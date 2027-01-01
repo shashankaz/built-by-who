@@ -42,7 +42,7 @@ export const CopyForm: React.FC<CopyFormProps> = ({ copy }) => {
     <form
       noValidate
       onSubmit={handleSubmit(handleSave)}
-      className="grid gap-12"
+      className="grid max-w-2xl gap-12"
     >
       {groups.map((group) => (
         <section key={group}>
@@ -77,9 +77,11 @@ export const CopyForm: React.FC<CopyFormProps> = ({ copy }) => {
       <p role="alert" className="text-alert empty:hidden">
         {errors.root?.message}
       </p>
-      <Button type="submit" disabled={isSaving}>
-        {isSaving ? "Saving..." : "Save page text"}
-      </Button>
+      <div>
+        <Button type="submit" disabled={isSaving}>
+          {isSaving ? "Saving..." : "Save page text"}
+        </Button>
+      </div>
     </form>
   );
 };

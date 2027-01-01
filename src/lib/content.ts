@@ -8,7 +8,7 @@ import {
   defaultFaqs,
   type CopyKey,
 } from "@/content/pages";
-import { sites, type Site } from "@/content/work";
+import { defaultWork, oldWorkCopy } from "@/content/work";
 import { prisma } from "@/lib/prisma";
 import { showReminders } from "@/site";
 
@@ -54,6 +54,27 @@ const fallbackCopy = () => ({ ...copyDefaults });
 const fallbackFaqs = (): FaqItem[] =>
   defaultFaqs.map(({ question, answer }) => ({ question, answer }));
 
+const refreshStaleWorkCopy = async () => {
+  await Promise.all(
+    (Object.keys(oldWorkCopy) as (keyof typeof oldWorkCopy)[]).map((key) =>
+      prisma.pageCopy.updateMany({
+        where: { key, value: oldWorkCopy[key] },
+        data: { value: copyDefaults[key] },
+      }),
+    ),
+  );
+};
+
+const seedWork = async () => {
+  const existing = await prisma.project.findMany({ select: { slug: true } });
+  const have = new Set(existing.map(({ slug }) => slug));
+  const missing = defaultWork.filter(({ slug }) => !have.has(slug));
+
+  if (missing.length > 0) {
+    await prisma.project.createMany({ data: missing });
+  }
+};
+
 export const ensureContent = async () => {
   try {
     await prisma.siteSettings.upsert({
@@ -62,10 +83,9 @@ export const ensureContent = async () => {
       create: { id: settingsId, email: "", whatsapp: "" },
     });
 
-    const [copyCount, faqCount, conceptCount] = await Promise.all([
+    const [copyCount, faqCount] = await Promise.all([
       prisma.pageCopy.count(),
       prisma.faq.count(),
-      prisma.conceptLink.count(),
     ]);
 
     if (copyCount === 0) {
@@ -84,29 +104,15 @@ export const ensureContent = async () => {
           data: missing.map((key) => ({ key, value: copyDefaults[key] })),
         });
       }
+
+      await refreshStaleWorkCopy();
     }
 
     if (faqCount === 0) {
       await prisma.faq.createMany({ data: defaultFaqs });
     }
 
-    if (conceptCount === 0) {
-      await prisma.conceptLink.createMany({
-        data: sites.map(({ slug, url }) => ({ slug, url })),
-      });
-    } else {
-      const existing = await prisma.conceptLink.findMany({
-        select: { slug: true },
-      });
-      const have = new Set(existing.map(({ slug }) => slug));
-      const missing = sites.filter(({ slug }) => !have.has(slug));
-
-      if (missing.length > 0) {
-        await prisma.conceptLink.createMany({
-          data: missing.map(({ slug, url }) => ({ slug, url })),
-        });
-      }
-    }
+    await seedWork();
   } catch (error) {
     console.error("Site content not prepared:", error);
   }
@@ -171,14 +177,6 @@ const readContact = async () => {
   return { email, whatsapp, people, isMadeUp: false };
 };
 
-const readConceptLinks = async () => {
-  "use cache";
-  cacheLife("default");
-  cacheTag(contentTag);
-
-  return prisma.conceptLink.findMany({ select: { slug: true, url: true } });
-};
-
 export const getCopy = () =>
   readCopy().catch((error) => {
     console.error("Page text not loaded:", error);
@@ -196,19 +194,6 @@ export const getContact = () =>
     console.error("Contact details not loaded:", error);
     return fallbackContact();
   });
-
-export const getSites = async (): Promise<Site[]> => {
-  const links = await readConceptLinks().catch((error) => {
-    console.error("Concept links not loaded:", error);
-    return [];
-  });
-  const urls = new Map(links.map(({ slug, url }) => [slug, url]));
-
-  return sites.map((site) => ({
-    ...site,
-    url: urls.has(site.slug) ? (urls.get(site.slug) ?? null) : site.url,
-  }));
-};
 
 export const getWhatsAppHref = (number: string) =>
   `https://wa.me/${number.replace(/\D/g, "")}`;

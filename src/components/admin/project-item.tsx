@@ -9,16 +9,17 @@ import type { SavedProject } from "@/schemas/project";
 type ProjectItemProps = { project: SavedProject };
 
 export const ProjectItem: React.FC<ProjectItemProps> = ({ project }) => {
-  const label = [
-    project.kind === "SAMPLE" ? "Sample" : "Client work",
-    project.published ? "Live" : "Draft",
-  ].join(" · ");
-
   return (
     <SavedItem
-      item={project}
-      noun="project"
-      label={label}
+      item={{
+        name: project.name,
+        summary: project.line,
+        image: project.image,
+        url: project.url,
+      }}
+      noun="sample"
+      label={project.published ? "Live" : "Draft"}
+      previewHref={project.published ? `/work/${project.slug}` : undefined}
       onDelete={() => deleteProject(project.id)}
       renderForm={(onClose) => (
         <ProjectForm project={project} onSaved={onClose} onCancel={onClose} />

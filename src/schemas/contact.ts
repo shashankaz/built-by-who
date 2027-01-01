@@ -15,17 +15,4 @@ export const settingsSchema = z.object({
     ),
 });
 
-export const conceptLinkSchema = z.object({
-  slug: z.enum(["glugg", "manzil", "nishabd", "nurai", "peethpeeche"]),
-  url: z
-    .string()
-    .trim()
-    .max(2000, "That address is too long.")
-    .regex(
-      /^$|^https?:\/\/[^\s/\\]/i,
-      "Use a full address, starting with https://.",
-    ),
-});
-
 export type SettingsValues = z.infer<typeof settingsSchema>;
-export type ConceptLinkValues = z.infer<typeof conceptLinkSchema>;

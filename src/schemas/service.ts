@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { projectSchema } from "@/schemas/project";
+import { summaryText } from "@/schemas/project";
 
 export const serviceSchema = z.object({
   name: z
@@ -8,7 +8,7 @@ export const serviceSchema = z.object({
     .trim()
     .min(1, "Add the service's name.")
     .max(100, "Keep the name to 100 characters or fewer."),
-  summary: projectSchema.shape.summary,
+  summary: summaryText,
 });
 
 export const serviceIdSchema = z.uuid();

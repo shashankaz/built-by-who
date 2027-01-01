@@ -3,7 +3,7 @@ import Image from "next/image";
 import { cn } from "cn";
 
 import { Button } from "@/components/ui/button";
-import { heading, smallHeading } from "@/components/ui/styles";
+import { smallHeading } from "@/components/ui/styles";
 
 import { ToolWindow } from "@/components/tools/tool-window";
 
@@ -36,11 +36,11 @@ export const ToolCard: React.FC<ToolCardProps> = ({
       className={cn(
         "wrap-anywhere",
         isLarge
-          ? "md:col-span-2 md:grid md:grid-cols-[1.6fr_1fr] md:items-center md:gap-12 lg:gap-20"
+          ? "md:col-span-2 md:grid md:max-w-4xl md:grid-cols-[minmax(0,32rem)_minmax(0,24rem)] md:items-center md:gap-10 lg:gap-12"
           : "flex flex-col",
       )}
     >
-      <div className="relative aspect-[1.5] w-full overflow-hidden rounded-[3px] bg-night">
+      <div className="relative aspect-video w-full overflow-hidden rounded-[3px] bg-night">
         <Image
           src={image}
           alt={`Picture of ${name}`}
@@ -50,8 +50,13 @@ export const ToolCard: React.FC<ToolCardProps> = ({
           className="object-cover"
         />
       </div>
-      <div className="mt-5 flex grow flex-col items-start md:mt-6">
-        <h2 className={isLarge ? heading : smallHeading}>{name}</h2>
+      <div
+        className={cn(
+          "mt-5 flex grow flex-col items-start",
+          isLarge ? "md:mt-0" : "md:mt-6",
+        )}
+      >
+        <h2 className={smallHeading}>{name}</h2>
         <p className="mt-2 mb-6 max-w-[44ch] grow text-[1.0625rem] leading-relaxed text-ink-soft sm:text-lg">
           {summary}
         </p>

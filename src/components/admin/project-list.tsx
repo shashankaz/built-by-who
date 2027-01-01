@@ -1,26 +1,24 @@
 import { ProjectItem } from "@/components/admin/project-item";
 
-import type { ProjectKind } from "@/generated/prisma/enums";
 import { prisma } from "@/lib/prisma";
 import { requireSession } from "@/lib/session";
 
-type ProjectListProps = { kind: ProjectKind };
+const empty = (value: string | null) => value ?? "";
 
-export const ProjectList: React.FC<ProjectListProps> = async ({ kind }) => {
+export const ProjectList = async () => {
   await requireSession();
   const projects = await prisma.project.findMany({
-    where: { kind },
     orderBy: [{ sortOrder: "asc" }, { createdAt: "desc" }],
     select: {
       id: true,
       name: true,
+      slug: true,
+      line: true,
       summary: true,
       image: true,
-      imageTwo: true,
+      video: true,
       url: true,
-      kind: true,
       published: true,
-      sortOrder: true,
     },
   });
 
@@ -38,9 +36,14 @@ export const ProjectList: React.FC<ProjectListProps> = async ({ kind }) => {
         <ProjectItem
           key={project.id}
           project={{
-            ...project,
-            imageTwo: project.imageTwo ?? "",
-            url: project.url ?? "",
+            id: project.id,
+            name: project.name,
+            slug: project.slug,
+            line: project.line.trim() || project.summary,
+            image: project.image,
+            video: empty(project.video),
+            url: empty(project.url),
+            published: project.published,
           }}
         />
       ))}

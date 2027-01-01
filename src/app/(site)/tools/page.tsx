@@ -14,7 +14,7 @@ export const metadata = pageMetadata({
   path: "/tools",
   title: "Free tools",
   description:
-    "Small free tools we made, starting with Word Portrait: a photo turned into a portrait made of a name.",
+    "Small free tools we made, including Word Portrait and MD Reader.",
 });
 
 const ToolsPage = async () => {
@@ -22,15 +22,17 @@ const ToolsPage = async () => {
 
   return (
     <>
-      <PageIntro title={copy["tools.title"]}>{copy["tools.body"]}</PageIntro>
+      <PageIntro title={copy["tools.title"]} compact>
+        {copy["tools.body"]}
+      </PageIntro>
       <ul
         className={cn(
           container,
-          "grid gap-x-10 gap-y-16 pb-20 sm:pb-28 md:grid-cols-2 lg:pb-36",
+          "grid gap-x-10 gap-y-12 pb-10 sm:pb-12 md:grid-cols-2 lg:pb-14",
         )}
       >
-        {ownTools.map((tool, index) => (
-          <ToolCard key={tool.name} {...tool} isLarge={index === 0} />
+        {ownTools.map((tool) => (
+          <ToolCard key={tool.name} {...tool} isLarge />
         ))}
         {tools.map(({ id, kind, ...tool }) => (
           <ToolCard key={id} {...tool} isDownload={kind === "DOWNLOAD"} />

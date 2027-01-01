@@ -3,7 +3,7 @@ import Link from "next/link";
 import { cn } from "cn";
 
 const base =
-  "inline-flex cursor-pointer items-center justify-center rounded-[3px] font-semibold whitespace-nowrap transition-colors duration-150 disabled:cursor-wait disabled:opacity-70";
+  "inline-flex w-fit cursor-pointer items-center justify-center rounded-[3px] font-semibold whitespace-nowrap transition-colors duration-150 disabled:cursor-wait disabled:opacity-70";
 
 const variants = {
   primary: "bg-vermilion text-white hover:bg-vermilion-deep",

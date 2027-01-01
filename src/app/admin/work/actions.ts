@@ -2,16 +2,49 @@
 
 import { updateTag } from "next/cache";
 
-import { contentTag } from "@/lib/content";
 import { prisma } from "@/lib/prisma";
 import { projectsTag } from "@/lib/projects";
 import { requireSession } from "@/lib/session";
-import { conceptLinkSchema } from "@/schemas/contact";
 import {
   projectIdSchema,
   projectSchema,
   type ProjectValues,
 } from "@/schemas/project";
+
+const emptyToNull = (value: string) => value || null;
+
+const slugBase = (name: string) => {
+  const base = name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 60)
+    .replace(/-+$/g, "");
+
+  return base || "work";
+};
+
+const nextSlug = async (name: string) => {
+  const base = slugBase(name);
+  const rows = await prisma.project.findMany({ select: { slug: true } });
+  const taken = new Set(rows.map(({ slug }) => slug));
+
+  if (!taken.has(base)) return base;
+
+  for (let n = 2; n < 1000; n += 1) {
+    const suffix = `-${n}`;
+    const stem = base.slice(0, 60 - suffix.length).replace(/-+$/g, "") || "work";
+    const candidate = `${stem}${suffix}`;
+    if (!taken.has(candidate)) return candidate;
+  }
+
+  return `work-${Date.now().toString(36)}`.slice(0, 60);
+};
+
+const nextSortOrder = async () => {
+  const latest = await prisma.project.aggregate({ _max: { sortOrder: true } });
+  return (latest._max.sortOrder ?? -1) + 1;
+};
 
 export const saveProject = async (values: ProjectValues, id?: string) => {
   await requireSession();
@@ -21,17 +54,33 @@ export const saveProject = async (values: ProjectValues, id?: string) => {
 
   if (!project.success || !projectId.success) return { saved: false };
 
-  const data = {
-    ...project.data,
-    imageTwo: project.data.imageTwo || null,
-    url: project.data.url || null,
+  const fields = {
+    name: project.data.name,
+    line: project.data.line,
+    summary: project.data.line,
+    image: project.data.image,
+    video: emptyToNull(project.data.video),
+    url: emptyToNull(project.data.url),
+    published: project.data.published,
   };
 
   try {
     if (projectId.data) {
-      await prisma.project.update({ where: { id: projectId.data }, data });
+      await prisma.project.update({
+        where: { id: projectId.data },
+        data: fields,
+      });
     } else {
-      await prisma.project.create({ data });
+      await prisma.project.create({
+        data: {
+          ...fields,
+          slug: await nextSlug(project.data.name),
+          kind: "SAMPLE",
+          sortOrder: await nextSortOrder(),
+          colourBack: "#1c1c1c",
+          colourText: "#f4f0ea",
+        },
+      });
     }
   } catch (error) {
     console.error("Project not saved:", error);
@@ -59,26 +108,4 @@ export const deleteProject = async (id: string) => {
   updateTag(projectsTag);
 
   return { deleted: true };
-};
-
-export const saveConceptLink = async (slug: string, url: string) => {
-  await requireSession();
-
-  const link = conceptLinkSchema.safeParse({ slug, url });
-  if (!link.success) return { saved: false };
-
-  try {
-    await prisma.conceptLink.upsert({
-      where: { slug: link.data.slug },
-      update: { url: link.data.url || null },
-      create: { slug: link.data.slug, url: link.data.url || null },
-    });
-  } catch (error) {
-    console.error("Concept link not saved:", error);
-    return { saved: false };
-  }
-
-  updateTag(contentTag);
-
-  return { saved: true };
 };

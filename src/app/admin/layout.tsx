@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { container } from "@/components/ui/styles";
 
 import { AdminNav } from "@/components/admin/admin-nav";
+import { SignedInAs } from "@/components/admin/signed-in-as";
 
 import { signOut } from "@/app/login/actions";
 import { ensureContent } from "@/lib/content";
@@ -32,10 +33,13 @@ const AdminShell: React.FC<AdminLayoutProps> = async ({ children }) => {
             "flex h-16 items-center justify-between gap-4",
           )}
         >
-          <Link href="/admin" className="font-display text-xl">
-            Admin
-          </Link>
-          <div className="flex items-center gap-5">
+          <p className="font-display text-xl">Admin</p>
+          <div className="flex min-w-0 items-center gap-4 sm:gap-5">
+            <p className="hidden max-w-56 truncate text-ink-soft sm:block">
+              <Suspense fallback={null}>
+                <SignedInAs />
+              </Suspense>
+            </p>
             <Link
               href="/"
               className="underline decoration-line decoration-2 underline-offset-4 transition-colors hover:decoration-ink"

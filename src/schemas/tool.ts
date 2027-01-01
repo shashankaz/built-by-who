@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { projectSchema } from "@/schemas/project";
+import { imageAddress, summaryText } from "@/schemas/project";
 
 export const toolKinds = [
   { value: "SITE", label: "Site to visit" },
@@ -14,8 +14,8 @@ export const toolSchema = z.object({
     .trim()
     .min(1, "Add the tool's name.")
     .max(100, "Keep the name to 100 characters or fewer."),
-  summary: projectSchema.shape.summary,
-  image: projectSchema.shape.image,
+  summary: summaryText,
+  image: imageAddress,
   url: z
     .string()
     .trim()

@@ -14,6 +14,7 @@ export const ToolItem: React.FC<ToolItemProps> = ({ tool }) => {
       item={tool}
       noun="tool"
       label={toolKinds.find(({ value }) => value === tool.kind)?.label}
+      previewHref="/tools"
       onDelete={() => deleteTool(tool.id)}
       renderForm={(onClose) => (
         <ToolForm tool={tool} onSaved={onClose} onCancel={onClose} />

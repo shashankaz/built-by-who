@@ -4,7 +4,12 @@ import { useState } from "react";
 
 import { Clip, usePrefersStill } from "@/components/work/clip";
 
-type ClipWithPauseProps = { slug: string; name: string };
+type ClipWithPauseProps = {
+  name: string;
+  slug?: string;
+  src?: string;
+  poster?: string;
+};
 
 export const ClipWithPause: React.FC<ClipWithPauseProps> = (props) => {
   const [isPaused, setIsPaused] = useState(false);

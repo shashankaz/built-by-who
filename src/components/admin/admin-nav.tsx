@@ -6,7 +6,6 @@ import { usePathname } from "next/navigation";
 import { cn } from "cn";
 
 const links = [
-  { href: "/admin", label: "Admin" },
   { href: "/admin/leads", label: "Leads" },
   { href: "/admin/work", label: "Work" },
   { href: "/admin/tools", label: "Tools" },
@@ -23,8 +22,7 @@ export const AdminNav = () => {
     <nav aria-label="Admin" className="border-b border-line">
       <ul className="mx-auto flex w-full max-w-[82rem] flex-wrap gap-x-5 gap-y-2 px-5 py-3 sm:px-8 lg:px-12">
         {links.map(({ href, label }) => {
-          const current =
-            href === "/admin" ? pathname === href : pathname.startsWith(href);
+          const current = pathname.startsWith(href);
 
           return (
             <li key={href}>

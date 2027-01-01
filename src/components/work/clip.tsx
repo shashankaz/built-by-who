@@ -5,8 +5,10 @@ import { useEffect, useRef, useSyncExternalStore } from "react";
 import { cn } from "cn";
 
 type ClipProps = {
-  slug: string;
+  slug?: string;
   name: string;
+  src?: string;
+  poster?: string;
   isPaused?: boolean;
   /** A lighter recording, for small windows. */
   isSmall?: boolean;
@@ -33,12 +35,17 @@ export const usePrefersStill = () =>
 export const Clip: React.FC<ClipProps> = ({
   slug,
   name,
+  src,
+  poster,
   isPaused = false,
   isSmall = false,
   className,
 }) => {
   const ref = useRef<HTMLVideoElement>(null);
   const isStill = usePrefersStill() || isPaused;
+  const videoSrc =
+    src ?? (slug ? `/work/${slug}/clip${isSmall ? "-small" : ""}.mp4` : "");
+  const posterSrc = poster ?? (slug ? `/work/${slug}/poster.webp` : undefined);
 
   useEffect(() => {
     const video = ref.current;
@@ -62,11 +69,13 @@ export const Clip: React.FC<ClipProps> = ({
     return () => observer.disconnect();
   }, [isStill]);
 
+  if (!videoSrc) return null;
+
   return (
     <video
       ref={ref}
-      src={`/work/${slug}/clip${isSmall ? "-small" : ""}.mp4`}
-      poster={`/work/${slug}/poster.webp`}
+      src={videoSrc}
+      poster={posterSrc}
       aria-label={`The ${name} site, moving as someone scrolls through it`}
       muted
       loop

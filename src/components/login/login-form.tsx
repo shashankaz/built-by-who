@@ -37,7 +37,7 @@ export const LoginForm = () => {
       if (error) {
         setError("root", { message: error });
       } else {
-        startSigningIn(() => router.replace("/admin"));
+        startSigningIn(() => router.replace("/admin/leads"));
       }
     });
 

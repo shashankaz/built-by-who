@@ -4,10 +4,12 @@ import { useId, useTransition } from "react";
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { cn } from "cn";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 
 import { Button } from "@/components/ui/button";
 import { fieldClass } from "@/components/ui/styles";
+
+import { MediaPreview } from "@/components/admin/media-preview";
 
 import { saveTool } from "@/app/admin/tools/actions";
 import {
@@ -69,11 +71,15 @@ export const ToolForm: React.FC<ToolFormProps> = ({
     register,
     handleSubmit,
     setError,
+    control,
     formState: { errors },
   } = useForm<ToolValues>({
     resolver: zodResolver(toolSchema),
     defaultValues: tool ?? emptyTool,
   });
+
+  const name = useWatch({ control, name: "name" });
+  const image = useWatch({ control, name: "image" });
 
   const [isSaving, startSaving] = useTransition();
 
@@ -157,6 +163,15 @@ export const ToolForm: React.FC<ToolFormProps> = ({
           </div>
         );
       })}
+
+      <MediaPreview
+        image={image}
+        alt={
+          (name ?? "").trim()
+            ? `Screenshot of ${(name ?? "").trim()}`
+            : "Screenshot preview"
+        }
+      />
 
       <p role="alert" className="text-alert empty:hidden">
         {errors.root?.message}

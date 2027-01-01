@@ -36,7 +36,7 @@ export const sites: Site[] = [
       "The text is there first and the can arrives after it, so a slow phone is never left with an empty screen.",
     madeWith: ["Next.js", "three.js", "GSAP", "Our own 3D model and drawings"],
     colours: { back: "#3b1152", text: "#fff4e0" },
-    url: null,
+    url: "https://glugg-landing.vercel.app/",
   },
   {
     slug: "manzil",
@@ -58,7 +58,7 @@ export const sites: Site[] = [
       "The builder fits a small screen with the burger always in view, so you see each floor land.",
     madeWith: ["Next.js", "three.js", "GSAP", "Our own 3D models"],
     colours: { back: "#430c17", text: "#fdeee5" },
-    url: null,
+    url: "https://burger-landing-amber.vercel.app/",
   },
   {
     slug: "nishabd",
@@ -80,7 +80,7 @@ export const sites: Site[] = [
       "Sound never starts by itself. You ask to hear a room, and only then does it play.",
     madeWith: ["Next.js", "three.js", "GSAP", "Our own renders and sounds"],
     colours: { back: "#1f323d", text: "#dbe7ed" },
-    url: null,
+    url: "https://nishabd-landing.vercel.app/",
   },
   {
     slug: "nurai",
@@ -102,7 +102,7 @@ export const sites: Site[] = [
       "The menu slides under your finger, and the tumbler stays large enough to read.",
     madeWith: ["Next.js", "three.js", "Our own mathematics and renders"],
     colours: { back: "#b2ddca", text: "#2a1410" },
-    url: null,
+    url: "https://nurai-landing.vercel.app/",
   },
   {
     slug: "peethpeeche",
@@ -123,7 +123,7 @@ export const sites: Site[] = [
     phone: "The turn follows your thumb, and stops exactly where you stop.",
     madeWith: ["Next.js", "three.js", "Our own cloth, drawings and jokes"],
     colours: { back: "#b9d3f0", text: "#16245c" },
-    url: null,
+    url: "https://peethpeche-landing.vercel.app/",
   },
 ];
 
@@ -134,8 +134,165 @@ export const workText = {
     link: "See all our work",
   },
   page: {
-    title: "Five shops, one builder",
-    body: "We made up five brands and gave each one a proper website. They’re concepts, not client jobs, so you can judge the work itself.",
+    title: "Sites we designed and built",
+    body: "These are concepts, not client jobs, so you can judge the work itself. Open any one to see how it was made, then open the live site.",
     clients: "Client work",
   },
 };
+
+export type WorkSeed = {
+  slug: string;
+  name: string;
+  summary: string;
+  line: string;
+  what: string;
+  image: string;
+  imageTwo: string | null;
+  video: string | null;
+  videoSmall: string | null;
+  deskOne: string | null;
+  deskTwo: string | null;
+  phoneOne: string | null;
+  phoneTwo: string | null;
+  phoneThree: string | null;
+  colourBack: string;
+  colourText: string;
+  idea: string | null;
+  hardOneTitle: string | null;
+  hardOneBody: string | null;
+  hardTwoTitle: string | null;
+  hardTwoBody: string | null;
+  phoneNote: string | null;
+  madeWith: string | null;
+  url: string | null;
+  kind: "SAMPLE";
+  published: true;
+  sortOrder: number;
+};
+
+const streetMedia = (slug: string) => ({
+  image: `/work/${slug}/poster.webp`,
+  imageTwo: `/work/${slug}/desk-1.webp`,
+  video: `/work/${slug}/clip.mp4`,
+  videoSmall: `/work/${slug}/clip-small.mp4`,
+  deskOne: `/work/${slug}/desk-1.webp`,
+  deskTwo: `/work/${slug}/desk-2.webp`,
+  phoneOne: `/work/${slug}/phone-1.webp`,
+  phoneTwo: `/work/${slug}/phone-2.webp`,
+  phoneThree: `/work/${slug}/phone-3.webp`,
+});
+
+const fromStreet = (site: Site, sortOrder: number): WorkSeed => ({
+  slug: site.slug,
+  name: site.name,
+  summary: site.line,
+  line: site.line,
+  what: site.what,
+  ...streetMedia(site.slug),
+  colourBack: site.colours.back,
+  colourText: site.colours.text,
+  idea: site.idea,
+  hardOneTitle: site.hard[0]?.title ?? null,
+  hardOneBody: site.hard[0]?.body ?? null,
+  hardTwoTitle: site.hard[1]?.title ?? null,
+  hardTwoBody: site.hard[1]?.body ?? null,
+  phoneNote: site.phone,
+  madeWith: site.madeWith.join("\n"),
+  url: site.url,
+  kind: "SAMPLE",
+  published: true,
+  sortOrder,
+});
+
+const newerSite = (
+  item: Pick<
+    WorkSeed,
+    "slug" | "name" | "line" | "what" | "url" | "colourBack" | "colourText"
+  > & { image?: string },
+  sortOrder: number,
+): WorkSeed => ({
+  ...item,
+  summary: item.line,
+  image: item.image ?? `/work/${item.slug}/poster.webp`,
+  imageTwo: null,
+  video: null,
+  videoSmall: null,
+  deskOne: null,
+  deskTwo: null,
+  phoneOne: null,
+  phoneTwo: null,
+  phoneThree: null,
+  idea: null,
+  hardOneTitle: null,
+  hardOneBody: null,
+  hardTwoTitle: null,
+  hardTwoBody: null,
+  phoneNote: null,
+  madeWith: null,
+  kind: "SAMPLE",
+  published: true,
+  sortOrder,
+});
+
+/** The five street shops, used when the database is empty or down. */
+export const fallbackWork: WorkSeed[] = sites.map(fromStreet);
+
+/** The nine live concept sites, seeded once and then left for the admin to edit. */
+export const defaultWork: WorkSeed[] = [
+  ...fallbackWork,
+  newerSite(
+    {
+      slug: "inkora",
+      name: "INKORA",
+      line: "The art you'll never regret.",
+      what: "Tattoo studio",
+      url: "https://inkora-one.vercel.app/",
+      colourBack: "#0d0d0d",
+      colourText: "#f3eadc",
+    },
+    5,
+  ),
+  newerSite(
+    {
+      slug: "celestra",
+      name: "Celestra",
+      line: "Photography that turns moments into visual language.",
+      what: "Photography studio",
+      url: "https://celestra-pi.vercel.app/",
+      colourBack: "#f4f1eb",
+      colourText: "#2c2c2c",
+      image: "/work/celestra/screen.webp",
+    },
+    6,
+  ),
+  newerSite(
+    {
+      slug: "saira",
+      name: "Saira",
+      line: "Poise in motion.",
+      what: "Womenswear",
+      url: "https://saira-kohl.vercel.app/",
+      colourBack: "#f7f3ee",
+      colourText: "#1c1c1c",
+    },
+    7,
+  ),
+  newerSite(
+    {
+      slug: "mcu-central",
+      name: "MCU Central",
+      line: "Every hero. One universe.",
+      what: "MCU field guide",
+      url: "https://mcu-central-alpha.vercel.app/",
+      colourBack: "#f3ead7",
+      colourText: "#1a120c",
+    },
+    8,
+  ),
+];
+
+export const oldWorkCopy = {
+  "work.title": "Five shops, one builder",
+  "work.body":
+    "We made up five brands and gave each one a proper website. They’re concepts, not client jobs, so you can judge the work itself.",
+} as const;

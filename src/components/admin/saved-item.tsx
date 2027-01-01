@@ -11,6 +11,7 @@ type SavedItemProps = {
   item: { name: string; summary: string; image?: string; url?: string };
   noun: string;
   label?: string;
+  previewHref?: string;
   onDelete: () => Promise<{ deleted: boolean }>;
   renderForm: (onClose: () => void) => React.ReactNode;
 };
@@ -19,6 +20,7 @@ export const SavedItem: React.FC<SavedItemProps> = ({
   item,
   noun,
   label,
+  previewHref,
   onDelete,
   renderForm,
 }) => {
@@ -35,14 +37,14 @@ export const SavedItem: React.FC<SavedItemProps> = ({
     });
 
   if (mode === "edit") {
-    return <li className="py-8">{renderForm(showDetails)}</li>;
+    return <li className="max-w-xl py-8">{renderForm(showDetails)}</li>;
   }
 
   return (
     <li
       className={cn(
         "grid gap-5 py-8 sm:gap-6",
-        item.image && "sm:grid-cols-[12rem_1fr]",
+        item.image && "sm:grid-cols-[minmax(0,20rem)_1fr] sm:items-start",
       )}
     >
       {item.image && (
@@ -98,6 +100,17 @@ export const SavedItem: React.FC<SavedItemProps> = ({
           </div>
         ) : (
           <div className="mt-4 flex flex-wrap gap-3">
+            {previewHref && (
+              <Button
+                href={previewHref}
+                size="small"
+                variant="secondary"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Preview
+              </Button>
+            )}
             <Button
               size="small"
               variant="secondary"

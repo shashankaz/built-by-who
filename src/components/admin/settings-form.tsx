@@ -37,7 +37,11 @@ export const SettingsForm: React.FC<SettingsFormProps> = ({ settings }) => {
     });
 
   return (
-    <form noValidate onSubmit={handleSubmit(handleSave)} className="grid gap-5">
+    <form
+      noValidate
+      onSubmit={handleSubmit(handleSave)}
+      className="grid max-w-xl gap-5"
+    >
       <div>
         <label htmlFor={`${id}-email`} className="font-medium">
           Public email
@@ -75,9 +79,11 @@ export const SettingsForm: React.FC<SettingsFormProps> = ({ settings }) => {
       <p role="status" className="text-ink-soft empty:hidden">
         {saved}
       </p>
-      <Button type="submit" disabled={isSaving}>
-        {isSaving ? "Saving..." : "Save contact details"}
-      </Button>
+      <div>
+        <Button type="submit" disabled={isSaving}>
+          {isSaving ? "Saving..." : "Save contact details"}
+        </Button>
+      </div>
     </form>
   );
 };

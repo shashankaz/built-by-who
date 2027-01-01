@@ -22,6 +22,14 @@ export const ownTools: OwnTool[] = [
     // Switch this on once Word Portrait sets its session cookie as described above.
     opensHere: false,
   },
+  {
+    name: "MD Reader",
+    summary:
+      "Read a folder of markdown notes and PDFs as coloured, easy-to-read pages, with search across every note.",
+    image: "/tools/md-reader.webp",
+    url: "https://md-reader-topaz.vercel.app/",
+    opensHere: false,
+  },
 ];
 
 export const toolsText = {

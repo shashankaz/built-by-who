@@ -2,10 +2,10 @@ import Image from "next/image";
 
 import { smallHeading } from "@/components/ui/styles";
 
-import type { Project } from "@/lib/projects";
+import type { WorkItem } from "@/lib/projects";
 
 type ProjectGridProps = {
-  projects: Project[];
+  projects: WorkItem[];
   label?: string;
 };
 

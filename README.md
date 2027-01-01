@@ -43,7 +43,7 @@ Without the last three the site still works and saves every enquiry. It only sen
 While you're developing, dashed boxes show what's still missing. The live site hides them.
 
 1. In the admin, under Contact: the public email address, the WhatsApp number and the people.
-2. In the admin, under Work: the address of each concept site. Its "Open the site" button appears once it's filled in.
+2. In the admin, under Work: each published site, with its pictures, video and live address. The "Open the site" button appears once the address is filled in.
 3. The settings above.
 
 ## Where things are
@@ -56,7 +56,7 @@ While you're developing, dashed boxes show what's still missing. The live site h
 | `src/components` | The parts that pages are built from                                                |
 | `src/lib`        | Database, sessions, alerts, search settings                                        |
 | `public/street`  | The rendered shops. `src/content/street.ts` belongs to them: replace both together |
-| `public/work`    | Recordings and pictures of the five concept sites                                  |
+| `public/work`    | Recordings and pictures of the concept sites                                       |
 
 ## Good to know
 
