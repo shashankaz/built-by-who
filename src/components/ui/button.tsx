@@ -3,18 +3,17 @@ import Link from "next/link";
 import { cn } from "cn";
 
 const base =
-  "inline-flex cursor-pointer items-center justify-center border bg-linear-to-b font-medium whitespace-nowrap transition-[filter,translate] duration-150 active:translate-y-px disabled:cursor-wait disabled:opacity-70";
+  "inline-flex cursor-pointer items-center justify-center rounded-[3px] font-semibold whitespace-nowrap transition-colors duration-150 disabled:cursor-wait disabled:opacity-70";
 
 const variants = {
-  primary:
-    "border-button-edge from-button-top via-button-mid via-45% to-button-bottom text-white shadow-button hover:brightness-120",
+  primary: "bg-vermilion text-white hover:bg-vermilion-deep",
   secondary:
-    "border-edge from-white to-canvas text-ink shadow-button-light hover:brightness-97",
+    "border border-current/55 bg-transparent text-inherit hover:border-current hover:bg-current/8",
 };
 
 const sizes = {
-  small: "h-9 rounded-[0.625rem] px-3.5 text-sm",
-  regular: "h-11 rounded-xl px-4.5 text-[0.9375rem] sm:px-5 sm:text-base",
+  small: "h-10 px-4 text-[0.9375rem]",
+  regular: "h-13 px-6 text-[1.0625rem]",
 };
 
 type ButtonStyle = {

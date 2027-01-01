@@ -11,7 +11,9 @@ import { fieldClass } from "@/components/ui/styles";
 
 import { saveProject } from "@/app/admin/work/actions";
 import {
+  projectKinds,
   projectSchema,
+  type ProjectInput,
   type ProjectValues,
   type SavedProject,
 } from "@/schemas/project";
@@ -22,11 +24,15 @@ type ProjectFormProps = {
   onCancel?: () => void;
 };
 
-const emptyProject: ProjectValues = {
+const emptyProject: ProjectInput = {
   name: "",
   summary: "",
   image: "",
+  imageTwo: "",
   url: "",
+  kind: "SAMPLE",
+  published: true,
+  sortOrder: 0,
 };
 
 export const ProjectForm: React.FC<ProjectFormProps> = ({
@@ -41,7 +47,7 @@ export const ProjectForm: React.FC<ProjectFormProps> = ({
     handleSubmit,
     setError,
     formState: { errors },
-  } = useForm<ProjectValues>({
+  } = useForm<ProjectInput, unknown, ProjectValues>({
     resolver: zodResolver(projectSchema),
     defaultValues: project ?? emptyProject,
   });
@@ -58,7 +64,7 @@ export const ProjectForm: React.FC<ProjectFormProps> = ({
         startSaving(() => onSaved(values.name));
       } else {
         setError("root", {
-          message: "That didn't save. Please try again.",
+          message: "That didn’t save. Please try again.",
         });
       }
     });
@@ -97,13 +103,33 @@ export const ProjectForm: React.FC<ProjectFormProps> = ({
           className={cn(fieldClass, "py-3")}
         />
         <p id={`${id}-summary-hint`} className="mt-1.5 text-ink-soft">
-          One or two sentences on what it is and who it&apos;s for.
+          One or two sentences on what it is and who it’s for.
         </p>
         <p
           id={`${id}-summary-error`}
           className="mt-1.5 text-alert empty:hidden"
         >
           {errors.summary?.message}
+        </p>
+      </div>
+
+      <div>
+        <label htmlFor={`${id}-kind`} className="font-medium">
+          Kind
+        </label>
+        <select
+          {...register("kind")}
+          id={`${id}-kind`}
+          className={cn(fieldClass, "h-12")}
+        >
+          {projectKinds.map(({ value, label }) => (
+            <option key={value} value={value}>
+              {label}
+            </option>
+          ))}
+        </select>
+        <p className="mt-1.5 text-ink-soft">
+          Samples always say they are ours, not a client.
         </p>
       </div>
 
@@ -130,6 +156,26 @@ export const ProjectForm: React.FC<ProjectFormProps> = ({
       </div>
 
       <div>
+        <label htmlFor={`${id}-image-two`} className="font-medium">
+          Second screenshot (optional)
+        </label>
+        <input
+          {...register("imageTwo")}
+          id={`${id}-image-two`}
+          type="text"
+          aria-invalid={Boolean(errors.imageTwo)}
+          aria-describedby={`${id}-image-two-error`}
+          className={cn(fieldClass, "h-12")}
+        />
+        <p
+          id={`${id}-image-two-error`}
+          className="mt-1.5 text-alert empty:hidden"
+        >
+          {errors.imageTwo?.message}
+        </p>
+      </div>
+
+      <div>
         <label htmlFor={`${id}-url`} className="font-medium">
           Link (optional)
         </label>
@@ -145,6 +191,33 @@ export const ProjectForm: React.FC<ProjectFormProps> = ({
           {errors.url?.message}
         </p>
       </div>
+
+      <div>
+        <label htmlFor={`${id}-order`} className="font-medium">
+          Order
+        </label>
+        <input
+          {...register("sortOrder")}
+          id={`${id}-order`}
+          type="number"
+          min={0}
+          max={999}
+          aria-invalid={Boolean(errors.sortOrder)}
+          aria-describedby={`${id}-order-hint ${id}-order-error`}
+          className={cn(fieldClass, "h-12")}
+        />
+        <p id={`${id}-order-hint`} className="mt-1.5 text-ink-soft">
+          Smaller numbers show first.
+        </p>
+        <p id={`${id}-order-error`} className="mt-1.5 text-alert empty:hidden">
+          {errors.sortOrder?.message}
+        </p>
+      </div>
+
+      <label className="flex items-center gap-3 font-medium">
+        <input {...register("published")} type="checkbox" className="size-5" />
+        Show on the work page
+      </label>
 
       <p role="alert" className="text-alert empty:hidden">
         {errors.root?.message}

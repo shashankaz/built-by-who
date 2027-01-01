@@ -1,26 +1,41 @@
 "use server";
 
+import { after } from "next/server";
+
+import { sendAlert } from "@/lib/alerts";
+import { hasTooManyEnquiries } from "@/lib/attempts";
 import { isEmail } from "@/lib/contact";
 import { prisma } from "@/lib/prisma";
 import { enquirySchema, type EnquiryValues } from "@/schemas/enquiry";
 
-export const sendEnquiry = async (values: EnquiryValues) => {
-  const enquiry = enquirySchema.safeParse(values);
-  if (!enquiry.success) return { sent: false };
+export type EnquiryResult = "sent" | "tooMany" | "failed";
 
-  const { contact, ...answers } = enquiry.data;
+export const sendEnquiry = async (
+  values: EnquiryValues,
+): Promise<EnquiryResult> => {
+  const enquiry = enquirySchema.safeParse(values);
+  if (!enquiry.success) return "failed";
+
+  const { contact, website, company, ...answers } = enquiry.data;
+
+  // Only a program fills in the hidden field. Say yes, and keep nothing.
+  if (website) return "sent";
+  if (await hasTooManyEnquiries()) return "tooMany";
 
   try {
     await prisma.lead.create({
       data: {
         ...answers,
+        company: company || null,
         ...(isEmail(contact) ? { email: contact } : { phone: contact }),
       },
     });
   } catch (error) {
     console.error("Enquiry not saved:", error);
-    return { sent: false };
+    return "failed";
   }
 
-  return { sent: true };
+  after(() => sendAlert(enquiry.data));
+
+  return "sent";
 };

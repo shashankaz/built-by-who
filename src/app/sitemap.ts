@@ -1,67 +1,17 @@
 import type { MetadataRoute } from "next";
 
-import { getWork } from "@/lib/projects";
+import { sites } from "@/content/work";
 import { siteUrl } from "@/lib/seo";
-import { getTools } from "@/lib/tools";
+import { footerLinks } from "@/site";
 
-const workPage: MetadataRoute.Sitemap = [
-  {
-    url: `${siteUrl}/work`,
-    changeFrequency: "weekly",
-    priority: 0.8,
-  },
+const paths = [
+  "",
+  ...footerLinks.map(({ href }) => href),
+  ...sites.map(({ slug }) => `/work/${slug}`),
+  "/contact",
 ];
 
-const toolsPage: MetadataRoute.Sitemap = [
-  {
-    url: `${siteUrl}/tools`,
-    changeFrequency: "weekly",
-    priority: 0.7,
-  },
-];
-
-const sitemap = async (): Promise<MetadataRoute.Sitemap> => {
-  if (!siteUrl) return [];
-
-  const [{ showWork }, { showTools }] = await Promise.all([
-    getWork(),
-    getTools(),
-  ]);
-
-  return [
-    {
-      url: siteUrl,
-      changeFrequency: "monthly",
-      priority: 1,
-    },
-    {
-      url: `${siteUrl}/services`,
-      changeFrequency: "monthly",
-      priority: 0.9,
-    },
-    ...(showWork ? workPage : []),
-    ...(showTools ? toolsPage : []),
-    {
-      url: `${siteUrl}/pricing`,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${siteUrl}/process`,
-      changeFrequency: "yearly",
-      priority: 0.6,
-    },
-    {
-      url: `${siteUrl}/questions`,
-      changeFrequency: "monthly",
-      priority: 0.6,
-    },
-    {
-      url: `${siteUrl}/contact`,
-      changeFrequency: "yearly",
-      priority: 0.8,
-    },
-  ];
-};
+const sitemap = (): MetadataRoute.Sitemap =>
+  siteUrl ? paths.map((path) => ({ url: `${siteUrl}${path}` })) : [];
 
 export default sitemap;

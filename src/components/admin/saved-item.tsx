@@ -46,7 +46,7 @@ export const SavedItem: React.FC<SavedItemProps> = ({
       )}
     >
       {item.image && (
-        <div className="relative aspect-16/10 overflow-hidden rounded-lg border border-line bg-canvas-deep">
+        <div className="relative aspect-16/10 overflow-hidden rounded-[3px] border border-line bg-canvas-deep">
           <Image
             src={item.image}
             alt={`Screenshot of ${item.name}`}
@@ -57,9 +57,7 @@ export const SavedItem: React.FC<SavedItemProps> = ({
         </div>
       )}
       <div className="min-w-0">
-        <h3 className="font-display text-xl font-semibold tracking-tight wrap-break-word">
-          {item.name}
-        </h3>
+        <h3 className="font-display text-xl wrap-break-word">{item.name}</h3>
         {label && <p className="mt-1 font-medium">{label}</p>}
         <p className="mt-1.5 leading-relaxed wrap-break-word text-ink-soft">
           {item.summary}
@@ -69,7 +67,7 @@ export const SavedItem: React.FC<SavedItemProps> = ({
             href={item.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-1.5 inline-block max-w-full truncate underline decoration-edge decoration-2 underline-offset-4 transition-colors hover:decoration-ink"
+            className="mt-1.5 inline-block max-w-full truncate underline decoration-line decoration-2 underline-offset-4 transition-colors hover:decoration-ink"
           >
             {item.url}
           </a>
@@ -95,7 +93,7 @@ export const SavedItem: React.FC<SavedItemProps> = ({
             <p role="alert" className="mt-3 text-alert empty:hidden">
               {deleteFailed &&
                 !isDeleting &&
-                "That didn't delete. Please try again."}
+                "That didn’t delete. Please try again."}
             </p>
           </div>
         ) : (

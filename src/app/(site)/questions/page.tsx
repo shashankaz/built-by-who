@@ -1,58 +1,53 @@
 import { cn } from "cn";
 
-import { ContactBand } from "@/components/shared/contact-band";
 import { JsonLd } from "@/components/shared/json-ld";
 import { PageIntro } from "@/components/ui/page-intro";
-import { container } from "@/components/ui/styles";
+import { container, smallHeading } from "@/components/ui/styles";
 
-import { questions } from "@/content";
+import { getCopy, getFaqs } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   path: "/questions",
-  title: "Questions about websites and MVPs",
+  title: "Questions people ask us",
   description:
-    "Answers on rough ideas, what an MVP is, changing your mind partway, who owns the code and what happens after launch.",
+    "Answers on cost, hosting, automation, calling agents, changing your mind partway, who owns the code and what happens after launch.",
 });
 
-const QuestionsPage = () => {
+const QuestionsPage = async () => {
+  const [copy, questions] = await Promise.all([getCopy(), getFaqs()]);
+
   return (
     <>
       <JsonLd
         data={{
           "@type": "FAQPage",
-          mainEntity: questions.map(({ q, a }) => ({
+          mainEntity: questions.map(({ question, answer }) => ({
             "@type": "Question",
-            name: q,
-            acceptedAnswer: { "@type": "Answer", text: a },
+            name: question,
+            acceptedAnswer: { "@type": "Answer", text: answer },
           })),
         }}
       />
-      <PageIntro title="Questions you might have">
-        If yours isn&apos;t here, get in touch and ask us when we reply.
+      <PageIntro title={copy["questions.title"]}>
+        {copy["questions.body"]}
       </PageIntro>
 
-      <dl className={cn(container, "pb-14 sm:pb-20 lg:pb-28")}>
+      <dl className={cn(container, "pb-20 sm:pb-28 lg:pb-36")}>
         {questions.map((item) => (
           <div
-            key={item.q}
-            className="grid gap-2 border-t border-line py-6 sm:gap-3 sm:py-8 lg:grid-cols-[1fr_1.4fr] lg:gap-16"
+            key={item.question}
+            className="grid gap-2.5 border-t border-line py-8 sm:py-10 lg:grid-cols-[1fr_1.3fr] lg:gap-20"
           >
-            <dt className="font-display text-lg leading-snug font-semibold tracking-tight text-balance sm:text-xl">
-              {item.q}
+            <dt className={cn(smallHeading, "text-balance")}>
+              {item.question}
             </dt>
-            <dd className="max-w-[60ch] text-base leading-relaxed text-ink-soft sm:text-lg">
-              {item.a}
+            <dd className="max-w-[58ch] text-[1.0625rem] leading-relaxed text-ink-soft sm:text-lg">
+              {item.answer}
             </dd>
           </div>
         ))}
       </dl>
-
-      <ContactBand
-        title="Still wondering about something?"
-        body="Tell us where to reach you, and ask us anything when we reply."
-        action="Get in touch"
-      />
     </>
   );
 };

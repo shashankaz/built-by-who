@@ -1,7 +1,6 @@
 import { cacheLife, cacheTag } from "next/cache";
 
 import { prisma } from "@/lib/prisma";
-import { showReminders } from "@/site";
 
 export const servicesTag = "services";
 
@@ -19,9 +18,9 @@ const getSavedServices = async () => {
   return findServices().catch(findServices);
 };
 
-export const getServices = async () => {
-  const services = await getSavedServices();
-  const showServices = services.length > 0 || showReminders;
-
-  return { services, showServices };
-};
+// The five main services don't need the database, so the page still works when it can't be reached.
+export const getServices = () =>
+  getSavedServices().catch((error) => {
+    console.error("Services not loaded:", error);
+    return [];
+  });

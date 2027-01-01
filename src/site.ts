@@ -2,13 +2,17 @@ export type NavLink = { href: string; label: string };
 
 export const showReminders = process.env.NODE_ENV === "development";
 
-type ShownPages = { showWork: boolean; showTools: boolean };
-
-export const getNavLinks = ({ showWork, showTools }: ShownPages): NavLink[] => [
+export const navLinks: NavLink[] = [
+  { href: "/work", label: "Work" },
   { href: "/services", label: "Services" },
-  ...(showWork ? [{ href: "/work", label: "Work" }] : []),
-  ...(showTools ? [{ href: "/tools", label: "Tools" }] : []),
   { href: "/pricing", label: "Pricing" },
+  { href: "/tools", label: "Tools" },
+  { href: "/about", label: "About" },
+];
+
+export const footerLinks: NavLink[] = [
+  ...navLinks,
   { href: "/process", label: "How it goes" },
   { href: "/questions", label: "Questions" },
+  { href: "/privacy", label: "Privacy" },
 ];

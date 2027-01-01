@@ -21,7 +21,7 @@ import {
 type LeadItemProps = { lead: SavedLead };
 
 const linkClass =
-  "wrap-anywhere underline decoration-edge decoration-2 underline-offset-4 transition-colors hover:decoration-ink";
+  "wrap-anywhere underline decoration-line decoration-2 underline-offset-4 transition-colors hover:decoration-ink";
 
 export const LeadItem: React.FC<LeadItemProps> = ({ lead }) => {
   const [isEditing, setIsEditing] = useState(false);
@@ -74,7 +74,7 @@ export const LeadItem: React.FC<LeadItemProps> = ({ lead }) => {
   return (
     <li className="grid gap-7 py-8 lg:grid-cols-[1fr_18rem] lg:gap-14">
       <div className="min-w-0">
-        <h2 className="font-display text-xl font-semibold tracking-tight wrap-anywhere">
+        <h2 className="font-display text-xl wrap-anywhere">
           {title || contactLinks}
         </h2>
         {lead.name && lead.company && (

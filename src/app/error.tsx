@@ -3,15 +3,15 @@
 import { cn } from "cn";
 
 import { Button } from "@/components/ui/button";
-import { container, pageHeading } from "@/components/ui/styles";
+import { container, lead, pageHeading } from "@/components/ui/styles";
 
 type ErrorPageProps = { retry: () => void };
 
 const ErrorPage: React.FC<ErrorPageProps> = ({ retry }) => {
   return (
-    <main className={cn(container, "py-12 sm:py-20 lg:py-28")}>
+    <main className={cn(container, "py-20 sm:py-28 lg:py-40")}>
       <h1 className={pageHeading}>Something went wrong</h1>
-      <p className="mt-4 mb-6 max-w-[50ch] text-[1.0625rem] leading-relaxed text-ink-soft sm:mt-6 sm:mb-8 sm:text-xl">
+      <p className={cn(lead, "mt-6 mb-8 max-w-[46ch] text-ink-soft")}>
         Please try again in a moment.
       </p>
       <div className="flex flex-wrap gap-3">

@@ -1,19 +1,33 @@
 import { ProjectItem } from "@/components/admin/project-item";
 
+import type { ProjectKind } from "@/generated/prisma/enums";
 import { prisma } from "@/lib/prisma";
 import { requireSession } from "@/lib/session";
 
-export const ProjectList = async () => {
+type ProjectListProps = { kind: ProjectKind };
+
+export const ProjectList: React.FC<ProjectListProps> = async ({ kind }) => {
   await requireSession();
   const projects = await prisma.project.findMany({
-    orderBy: { createdAt: "desc" },
-    select: { id: true, name: true, summary: true, image: true, url: true },
+    where: { kind },
+    orderBy: [{ sortOrder: "asc" }, { createdAt: "desc" }],
+    select: {
+      id: true,
+      name: true,
+      summary: true,
+      image: true,
+      imageTwo: true,
+      url: true,
+      kind: true,
+      published: true,
+      sortOrder: true,
+    },
   });
 
   if (projects.length === 0) {
     return (
       <p className="py-8 text-lg text-ink-soft">
-        Nothing here yet. Add your first project with the form.
+        Nothing here yet. Add the first one with the form.
       </p>
     );
   }
@@ -23,7 +37,11 @@ export const ProjectList = async () => {
       {projects.map((project) => (
         <ProjectItem
           key={project.id}
-          project={{ ...project, url: project.url ?? "" }}
+          project={{
+            ...project,
+            imageTwo: project.imageTwo ?? "",
+            url: project.url ?? "",
+          }}
         />
       ))}
     </ul>

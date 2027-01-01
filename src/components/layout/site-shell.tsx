@@ -1,34 +1,26 @@
 import { EnquiryProvider } from "@/components/shared/enquiry-context";
-import { ClickSpark } from "@/components/ui/click-spark";
 
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 
-import { getWork } from "@/lib/projects";
-import { getTools } from "@/lib/tools";
-import { getNavLinks } from "@/site";
-
 type SiteShellProps = { children: React.ReactNode };
 
-export const SiteShell: React.FC<SiteShellProps> = async ({ children }) => {
-  const [{ showWork }, { showTools }] = await Promise.all([
-    getWork(),
-    getTools(),
-  ]);
-
-  const navLinks = getNavLinks({ showWork, showTools });
-
+export const SiteShell: React.FC<SiteShellProps> = ({ children }) => {
   return (
     <EnquiryProvider>
-      <ClickSpark
-        sparkColor={["#30364f", "#56708c", "#acbac4"]}
-        className="flex min-h-dvh flex-col pt-20"
-        style={{ height: "auto" }}
+      <a
+        href="#content"
+        className="fixed top-3 left-3 z-40 -translate-y-20 rounded-[3px] bg-canvas px-4 py-2 font-semibold focus:translate-y-0"
       >
-        <SiteHeader navLinks={navLinks} />
-        <main className="flex grow flex-col">{children}</main>
-        <SiteFooter navLinks={navLinks} />
-      </ClickSpark>
+        Skip to the page
+      </a>
+      <div className="flex min-h-dvh flex-col">
+        <SiteHeader />
+        <main id="content" className="flex grow flex-col">
+          {children}
+        </main>
+        <SiteFooter />
+      </div>
     </EnquiryProvider>
   );
 };

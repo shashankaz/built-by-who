@@ -4,13 +4,16 @@ export const siteName = "Build by Who";
 export const siteUrl = process.env.SITE_URL?.replace(/\/+$/, "") || undefined;
 
 export const siteDescription =
-  "We design, build and launch websites for small businesses and first versions (MVPs) of new products. No technical knowledge needed.";
+  "Type your business name and watch your shop open. We design and build websites, online stores, apps, automations and calling agents, and explain what every rupee is for.";
+
+export const homeTitle =
+  "Build by Who | Websites, stores, apps, automations and calling agents";
 
 const shareImage = {
   url: "/share.jpg",
   width: 1200,
   height: 630,
-  alt: "Build by Who: your website or first product, built and launched",
+  alt: "A lit shop on an evening street. The board above it says: Your name here",
 };
 
 type PageDetails = {

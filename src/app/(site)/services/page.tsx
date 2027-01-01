@@ -4,68 +4,95 @@ import { ContactBand } from "@/components/shared/contact-band";
 import { ServicesOverview } from "@/components/shared/services-overview";
 import { StartLink } from "@/components/shared/start-link";
 import { PageIntro } from "@/components/ui/page-intro";
-import { container, heading } from "@/components/ui/styles";
+import { container, heading, lead } from "@/components/ui/styles";
 
-import { PriceLine } from "@/components/services/price-line";
-import { ServiceList } from "@/components/services/service-list";
+import { AppDemo } from "@/components/services/demos/app-demo";
+import { CallDemo } from "@/components/services/demos/call-demo";
+import { FlowDemo } from "@/components/services/demos/flow-demo";
+import { SpeedDemo } from "@/components/services/demos/speed-demo";
+import { StoreDemo } from "@/components/services/demos/store-demo";
 
-import { paths } from "@/content";
+import { services, servicesText, type Service } from "@/content";
+import { getCopy } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   path: "/services",
-  title: "Website design and MVP development",
+  title: "Websites, online stores, apps, automations and calling agents",
   description:
-    "Get a website for your business, or a first version (MVP) of your product idea. See what each one includes and what we'll need from you.",
+    "Five kinds of work: what you get, what we need from you, and a small example of each to try.",
 });
 
-const ServicesPage = () => {
+const demos: Record<Service["kind"], React.ReactNode> = {
+  website: <SpeedDemo />,
+  store: <StoreDemo />,
+  product: <AppDemo />,
+  automation: <FlowDemo />,
+  calls: <CallDemo />,
+};
+
+const lists = [
+  { title: servicesText.includes, of: "includes" },
+  { title: servicesText.needs, of: "needs" },
+] as const;
+
+const ServicesPage = async () => {
+  const copy = await getCopy();
+
   return (
     <>
-      <PageIntro title="We get businesses and ideas online">
-        Here&apos;s what we offer, and the two ways to work with us. Both cover
-        the design, the build and the launch.
+      <PageIntro title={copy["services.title"]}>
+        {copy["services.body"]}
       </PageIntro>
 
-      <ServicesOverview />
-
-      {paths.map((path) => (
+      {services.map((service) => (
         <section
-          key={path.kind}
-          id={path.kind}
-          className="border-t border-line"
+          key={service.kind}
+          id={service.kind}
+          className="scroll-mt-16 border-t border-line"
         >
           <div
             className={cn(
               container,
-              "grid gap-10 py-12 sm:gap-12 sm:py-16 lg:grid-cols-[1fr_1.3fr] lg:gap-20 lg:py-24",
+              "grid gap-12 py-16 sm:py-20 lg:grid-cols-[1fr_1.05fr] lg:gap-20 lg:py-28",
             )}
           >
             <div>
-              <h2 className={heading}>{path.title}</h2>
-              <p className="mt-3 text-base leading-relaxed text-ink-soft sm:mt-4 sm:text-lg">
-                {path.intro}
+              <h2 className={heading}>{service.title}</h2>
+              <p className={cn(lead, "mt-3 max-w-[40ch] text-ink-soft")}>
+                {service.line}
               </p>
-              <PriceLine price={path.price} timeline={path.timeline} />
-              <div className="mt-6 sm:mt-8">
-                <StartLink kind={path.kind}>{path.action}</StartLink>
+              <div className="mt-9 grid gap-9 sm:grid-cols-2 sm:gap-10">
+                {lists.map(({ title, of }) => (
+                  <div key={of}>
+                    <h3 className="text-lg font-semibold">{title}</h3>
+                    <ul className="mt-2 divide-y divide-line border-y border-line">
+                      {service[of].map((item) => (
+                        <li key={item} className="py-2.5 leading-snug">
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+              <div className="mt-9">
+                <StartLink kind={service.kind}>{service.action}</StartLink>
               </div>
             </div>
-            <div className="grid gap-8 sm:gap-10">
-              <ServiceList title="What you get" items={path.includes} />
-              <ServiceList
-                title="What we'll need from you"
-                items={path.needs}
-              />
+            <div className="lg:sticky lg:top-24 lg:self-start">
+              {demos[service.kind]}
             </div>
           </div>
         </section>
       ))}
 
+      <ServicesOverview />
+
       <ContactBand
-        title="Not sure which one you need?"
-        body="Tap through a few quick questions, and we'll suggest one."
-        action="Help me choose"
+        title={copy["services.end.title"]}
+        body={copy["services.end.body"]}
+        action={copy["services.end.action"]}
         kind="unsure"
       />
     </>

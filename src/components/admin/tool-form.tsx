@@ -43,7 +43,7 @@ const fields: ToolField[] = [
   {
     name: "summary",
     label: "Summary",
-    hint: "One or two sentences on what it does and who it's for.",
+    hint: "One or two sentences on what it does and who it’s for.",
     rows: 4,
   },
   {
@@ -54,7 +54,7 @@ const fields: ToolField[] = [
   {
     name: "url",
     label: "Link",
-    hint: "The site's https:// address. For a download, link to the file itself or use a file in the public folder, like /tools/md-reader.zip.",
+    hint: "The site’s https:// address. For a download, link to the file itself or use a file in the public folder, like /tools/md-reader.zip.",
   },
 ];
 
@@ -87,7 +87,7 @@ export const ToolForm: React.FC<ToolFormProps> = ({
         startSaving(() => onSaved(values.name));
       } else {
         setError("root", {
-          message: "That didn't save. Please try again.",
+          message: "That didn’t save. Please try again.",
         });
       }
     });

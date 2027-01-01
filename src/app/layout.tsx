@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Funnel_Display, Funnel_Sans } from "next/font/google";
+import { Hind, Rozha_One } from "next/font/google";
 
 import { cn } from "cn";
 
@@ -7,14 +7,17 @@ import { siteDescription, siteName, siteUrl } from "@/lib/seo";
 
 import "./globals.css";
 
-const funnelDisplay = Funnel_Display({
-  variable: "--font-funnel-display",
+// Both also cover Hindi, because a visitor may type their name in it. Browsers fetch those letters only when needed.
+const rozha = Rozha_One({
+  variable: "--font-rozha",
   subsets: ["latin"],
+  weight: "400",
 });
 
-const funnelSans = Funnel_Sans({
-  variable: "--font-funnel-sans",
+const hind = Hind({
+  variable: "--font-hind",
   subsets: ["latin"],
+  weight: ["400", "500", "600"],
 });
 
 export const metadata: Metadata = {
@@ -25,7 +28,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   colorScheme: "only light",
-  themeColor: "#f0f0db",
+  themeColor: "#0a272b",
 };
 
 type RootLayoutProps = { children: React.ReactNode };
@@ -35,7 +38,7 @@ const RootLayout: React.FC<RootLayoutProps> = ({ children }) => {
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={cn(funnelDisplay.variable, funnelSans.variable, "antialiased")}
+      className={cn(rozha.variable, hind.variable, "antialiased")}
     >
       <body className="font-sans">{children}</body>
     </html>

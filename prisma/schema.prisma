@@ -8,13 +8,17 @@ datasource db {
 }
 
 model Project {
-  id        String   @id @default(uuid(7)) @db.Uuid
+  id        String      @id @default(uuid(7)) @db.Uuid
   name      String
   summary   String
   image     String
+  imageTwo  String?
   url       String?
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  kind      ProjectKind @default(CLIENT)
+  published Boolean     @default(true)
+  sortOrder Int         @default(0)
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
 }
 
 model Service {
@@ -58,6 +62,44 @@ model Lead {
   updatedAt   DateTime         @updatedAt
 }
 
+model SiteSettings {
+  id        String   @id
+  email     String   @default("")
+  whatsapp  String   @default("")
+  updatedAt DateTime @updatedAt
+}
+
+model Person {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  name      String
+  role      String
+  line      String
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Faq {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  question  String
+  answer    String
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model PageCopy {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
+}
+
+model ConceptLink {
+  slug      String   @id
+  url       String?
+  updatedAt DateTime @updatedAt
+}
+
 enum LeadStatus {
   NEW
   CONTACTED
@@ -75,4 +117,9 @@ enum LeadTemperature {
 enum ToolKind {
   SITE
   DOWNLOAD
+}
+
+enum ProjectKind {
+  CLIENT
+  SAMPLE
 }

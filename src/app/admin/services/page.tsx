@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   title: "Manage services",
 };
 
-const subheading = "font-display text-xl font-semibold tracking-tight";
+const subheading = "font-display text-xl";
 
 const ManageServicesPage = () => {
   return (

@@ -18,10 +18,7 @@ const LoginLayout: React.FC<LoginLayoutProps> = ({ children }) => {
     <>
       <header className="border-b border-line">
         <div className={cn(container, "flex h-16 items-center")}>
-          <Link
-            href="/"
-            className="font-display text-xl font-semibold tracking-tight"
-          >
+          <Link href="/" className="font-display text-xl">
             {siteName}
           </Link>
         </div>

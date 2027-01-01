@@ -2,9 +2,11 @@
 
 import { updateTag } from "next/cache";
 
+import { contentTag } from "@/lib/content";
 import { prisma } from "@/lib/prisma";
 import { projectsTag } from "@/lib/projects";
 import { requireSession } from "@/lib/session";
+import { conceptLinkSchema } from "@/schemas/contact";
 import {
   projectIdSchema,
   projectSchema,
@@ -19,7 +21,11 @@ export const saveProject = async (values: ProjectValues, id?: string) => {
 
   if (!project.success || !projectId.success) return { saved: false };
 
-  const data = { ...project.data, url: project.data.url || null };
+  const data = {
+    ...project.data,
+    imageTwo: project.data.imageTwo || null,
+    url: project.data.url || null,
+  };
 
   try {
     if (projectId.data) {
@@ -53,4 +59,26 @@ export const deleteProject = async (id: string) => {
   updateTag(projectsTag);
 
   return { deleted: true };
+};
+
+export const saveConceptLink = async (slug: string, url: string) => {
+  await requireSession();
+
+  const link = conceptLinkSchema.safeParse({ slug, url });
+  if (!link.success) return { saved: false };
+
+  try {
+    await prisma.conceptLink.upsert({
+      where: { slug: link.data.slug },
+      update: { url: link.data.url || null },
+      create: { slug: link.data.slug, url: link.data.url || null },
+    });
+  } catch (error) {
+    console.error("Concept link not saved:", error);
+    return { saved: false };
+  }
+
+  updateTag(contentTag);
+
+  return { saved: true };
 };

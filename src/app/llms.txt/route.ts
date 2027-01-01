@@ -1,44 +1,51 @@
-import { getWork } from "@/lib/projects";
+import { services } from "@/content";
+import { conceptLabel, sites } from "@/content/work";
+import { getFaqs } from "@/lib/content";
 import { siteDescription, siteName, siteUrl } from "@/lib/seo";
-import { getTools } from "@/lib/tools";
 
 const baseUrl = siteUrl ?? "";
 
-const workLink = `
-- [Work](${baseUrl}/work): Websites and first products built for small businesses and founders.`;
-
-const toolsLink = `
-- [Tools](${baseUrl}/tools): Sites to open in the browser and tools to download, shared with the ${siteName} community.`;
-
-const getContent = (showWork: boolean, showTools: boolean) => `# ${siteName}
+const content = (
+  questions: { question: string; answer: string }[],
+) => `# ${siteName}
 
 > ${siteDescription}
 
-${siteName} works with two kinds of client: small businesses that need a website, and founders who need a first version of a product that people can use.
+${siteName} is a small freelance team. The people a client talks to are the people who build the project. Prices are not published: each client gets a written quote, line by line, before any work starts.
 
-- A website includes a design built around what the business sells, its own domain and business email, an easy way for customers to call, book or message, and Google Search and Maps setup.
-- A first product (MVP) includes help choosing what goes in version one, design and development of a working app, sign-ups, payments and analytics where needed, and a launch.
-- Clients get a written plan with the scope, the price and the delivery date before any work starts.
-- Clients try the work through a private link while it is being built, so they can ask for changes early.
-- Clients own the domain, the code and the accounts.
+## What we build
+
+${services
+  .map(
+    ({ kind, title, line, includes }) =>
+      `- [${title}](${baseUrl}/services#${kind}): ${line} Includes: ${includes.join("; ")}.`,
+  )
+  .join("\n")}
+
+## Work
+
+${sites
+  .map(
+    ({ slug, name, what, line }) =>
+      `- [${name}](${baseUrl}/work/${slug}): ${what}. ${line}. ${conceptLabel}.`,
+  )
+  .join("\n")}
 
 ## Pages
 
-- [Home](${baseUrl}/): What ${siteName} does and who it is for.
-- [Services](${baseUrl}/services): What a website or an MVP includes, and what is needed from the client.${showWork ? workLink : ""}${showTools ? toolsLink : ""}
-- [Pricing](${baseUrl}/pricing): What each package includes, what can be added and what the price depends on. Prices are agreed after a discussion.
+- [Pricing](${baseUrl}/pricing): Who gets paid for what, what moves the price and how to make it smaller.
+- [Tools](${baseUrl}/tools): Free tools, starting with Word Portrait.
 - [How it goes](${baseUrl}/process): The four steps from first message to launch.
-- [Questions](${baseUrl}/questions): Answers on rough ideas, what an MVP is, changing your mind partway, who owns the code and what happens after launch.
+- [About](${baseUrl}/about): Who we are and what clients can hold us to.
+- [Privacy](${baseUrl}/privacy): What the site stores and why.
 - [Contact](${baseUrl}/contact): Start a project by answering a few quick questions.
+
+## Questions
+
+${questions.map(({ question, answer }) => `- ${question} ${answer}`).join("\n")}
 `;
 
-export const GET = async () => {
-  const [{ showWork }, { showTools }] = await Promise.all([
-    getWork(),
-    getTools(),
-  ]);
-
-  return new Response(getContent(showWork, showTools), {
+export const GET = async () =>
+  new Response(content(await getFaqs()), {
     headers: { "Content-Type": "text/plain; charset=utf-8" },
   });
-};

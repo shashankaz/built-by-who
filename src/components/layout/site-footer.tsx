@@ -2,48 +2,93 @@ import Link from "next/link";
 
 import { cn } from "cn";
 
+import { Signature } from "@/components/ui/signature";
 import { container } from "@/components/ui/styles";
 
-import type { NavLink } from "@/site";
+import { FooterCall } from "@/components/layout/footer-call";
 
-type SiteFooterProps = { navLinks: NavLink[] };
+import { getEmailHref } from "@/lib/contact";
+import { getContact, getWhatsAppHref } from "@/lib/content";
+import { footerLinks } from "@/site";
 
-export const SiteFooter: React.FC<SiteFooterProps> = ({ navLinks }) => {
-  const footerLinks = [...navLinks, { href: "/contact", label: "Contact" }];
+const linkClass =
+  "underline decoration-canvas/40 decoration-2 underline-offset-4 transition-colors hover:decoration-canvas";
+
+/** Closing time: a shop shutter with our details painted on it. */
+export const SiteFooter = async () => {
+  const contact = await getContact();
 
   return (
-    <footer className="relative isolate overflow-hidden">
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[linear-gradient(to_right,var(--color-line)_1px,transparent_1px),linear-gradient(to_bottom,var(--color-line)_1px,transparent_1px)] mask-t-from-40% bg-size-[5rem_5rem] bg-position-[center_bottom] opacity-60 sm:bg-size-[7.5rem_7.5rem]"
-      />
+    <footer className="relative overflow-hidden bg-[linear-gradient(#5b3a14,#d99a3f_35%,#f3c36a_70%,#a86a24)] text-canvas">
+      <div className="shutter relative isolate bg-[#1b5058]">
+        <div
+          className={cn(
+            container,
+            "flex flex-col gap-14 pt-20 pb-10 sm:gap-20 sm:pt-28 lg:pt-36",
+          )}
+        >
+          <FooterCall hasDetails={Boolean(contact.email || contact.whatsapp)}>
+            {(contact.email || contact.whatsapp) && (
+              <ul className="mt-7 grid gap-2 text-lg font-medium">
+                {contact.email && (
+                  <li>
+                    <a href={getEmailHref(contact.email)} className={linkClass}>
+                      {contact.email}
+                    </a>
+                  </li>
+                )}
+                {contact.whatsapp && (
+                  <li>
+                    WhatsApp{" "}
+                    <a
+                      href={getWhatsAppHref(contact.whatsapp)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={linkClass}
+                    >
+                      {contact.whatsapp}
+                    </a>
+                  </li>
+                )}
+              </ul>
+            )}
+            {contact.isMadeUp && (
+              <p className="mt-4 border border-dashed border-canvas/60 px-3 py-2 text-[0.9375rem]">
+                Add the real details in the admin, under Contact.
+              </p>
+            )}
+          </FooterCall>
 
-      <nav
-        aria-label="Footer"
-        className={cn(container, "pt-12 sm:pt-16 lg:pt-20")}
-      >
-        <ul className="flex flex-wrap justify-center gap-x-6 gap-y-3 text-base text-ink-soft sm:gap-x-8 sm:text-lg">
-          {footerLinks.map((link) => (
-            <li key={link.href}>
-              <Link
-                href={link.href}
-                className="transition-colors hover:text-ink"
-              >
-                {link.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </nav>
+          <div className="relative z-10 flex flex-wrap items-end justify-between gap-x-12 gap-y-8">
+            <nav aria-label="All pages">
+              <ul className="flex flex-wrap gap-x-7 gap-y-2.5 text-[1.0625rem] font-medium">
+                {footerLinks.map((link) => (
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
+                      className="underline decoration-transparent decoration-2 underline-offset-4 transition-colors hover:decoration-canvas"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <Signature className="text-2xl sm:text-[1.75rem]" />
+          </div>
+        </div>
 
-      <div className="mx-auto mt-10 max-w-400 px-5 pb-8 sm:mt-14 sm:px-8 sm:pb-10 lg:mt-16 lg:pb-4">
-        <div className="@container relative">
-          <p className="-mx-[0.07em] bg-linear-to-b from-accent/50 to-accent/0 to-70% bg-clip-text pb-[0.2em] font-display text-[17.2cqw] leading-none font-semibold tracking-[-0.04em] whitespace-nowrap text-transparent [-webkit-text-stroke:1px_--alpha(var(--color-accent)/35%)]">
-            Build by Who
-          </p>
-          <p className="text-center text-base text-ink-soft sm:text-lg lg:absolute lg:inset-x-0 lg:bottom-[27%]">
-            Who built this site? We did.
-          </p>
+        {/* The slats lie over the large letters, so those look painted on. Small text stays above them, to be readable. */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 slats"
+        />
+        {/* The bar at the bottom of the shutter, with its handle. */}
+        <div
+          aria-hidden="true"
+          className="relative flex h-9 items-center justify-center bg-linear-to-b from-[#28434a] via-[#13282d] to-[#0a1a1e]"
+        >
+          <span className="h-2.5 w-24 rounded-full bg-linear-to-b from-[#8a9a98] to-[#35484b]" />
         </div>
       </div>
     </footer>

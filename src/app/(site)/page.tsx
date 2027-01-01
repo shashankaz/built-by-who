@@ -1,30 +1,34 @@
 import { cn } from "cn";
 
-import { ContactBand } from "@/components/shared/contact-band";
+import { CostLines } from "@/components/shared/cost-lines";
 import { JsonLd } from "@/components/shared/json-ld";
-import { ProjectGrid } from "@/components/shared/project-grid";
-import { ServicesOverview } from "@/components/shared/services-overview";
-import { StartLink } from "@/components/shared/start-link";
-import { Button } from "@/components/ui/button";
-import { RotatingText } from "@/components/ui/rotating-text";
-import { container, heading, pageHeading } from "@/components/ui/styles";
+import { container, heading, lead } from "@/components/ui/styles";
 import { TextLink } from "@/components/ui/text-link";
 
-import { HeroRibbon } from "@/components/home/hero-ribbon";
-import { MessageBoard } from "@/components/home/message-board";
+import { FourBoards } from "@/components/home/four-boards";
+import { YourShop } from "@/components/home/shop/your-shop";
+import { StreetWalk } from "@/components/home/street/street-walk";
 
-import { paths, steps, thingsWeBuild } from "@/content";
-import { getWork } from "@/lib/projects";
-import { pageMetadata, siteDescription, siteName, siteUrl } from "@/lib/seo";
+import { services } from "@/content";
+import { getCopy } from "@/lib/content";
+import {
+  homeTitle,
+  pageMetadata,
+  siteDescription,
+  siteName,
+  siteUrl,
+} from "@/lib/seo";
 
 export const metadata = pageMetadata({
   path: "/",
-  title: "Websites and MVPs, built and launched | Build by Who",
+  title: homeTitle,
   description: siteDescription,
 });
 
+const section = "py-20 sm:py-28 lg:py-36";
+
 const HomePage = async () => {
-  const { projects, showWork } = await getWork();
+  const copy = await getCopy();
 
   return (
     <>
@@ -37,122 +41,65 @@ const HomePage = async () => {
               url: siteUrl,
               logo: new URL("/apple-icon.png", siteUrl).href,
               description: siteDescription,
+              makesOffer: services.map(({ title, line }) => ({
+                "@type": "Offer",
+                itemOffered: {
+                  "@type": "Service",
+                  name: title,
+                  description: line,
+                },
+              })),
             }}
           />
           <JsonLd data={{ "@type": "WebSite", name: siteName, url: siteUrl }} />
         </>
       )}
-      <section className="overflow-hidden">
+
+      <YourShop />
+      <StreetWalk
+        title={copy["home.work.title"]}
+        body={copy["home.work.body"]}
+        link={copy["home.work.link"]}
+      />
+
+      <section>
         <div
           className={cn(
             container,
-            "flex flex-col items-center pt-8 text-center sm:pt-24 lg:pt-28",
+            section,
+            "grid gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-24",
           )}
         >
-          <p className="text-base text-accent-deep sm:text-xl">
-            For small businesses and founders
-          </p>
-          <h1 className={cn(pageHeading, "mt-3 sm:mt-5 lg:text-7xl")}>
-            <span className="md:block">Your website or first product,</span>{" "}
-            <span className="md:block">
-              built and <span className="text-accent">launched</span>
-            </span>
-          </h1>
-          <p className="mt-5 max-w-[52ch] text-[1.0625rem] leading-relaxed text-balance text-ink-soft sm:mt-7 sm:text-xl">
-            Tell us about your business or your idea. We design it, build it and
-            put it online. You don&apos;t need to know anything technical.
-          </p>
-          <div className="mt-7 flex flex-wrap justify-center gap-3 sm:mt-10 sm:gap-4">
-            <StartLink>Start a project</StartLink>
-            <Button href="/services" variant="secondary">
-              View services
-            </Button>
-          </div>
-        </div>
-        <div className="relative isolate pt-12 pb-14 sm:pt-20 sm:pb-24 lg:pb-28">
-          <HeroRibbon />
-          <div className={container}>
-            <MessageBoard />
-          </div>
-        </div>
-      </section>
-
-      <section className="border-t border-line">
-        <div className={cn(container, "py-14 sm:py-20 lg:py-28")}>
-          <h2 className={heading}>Which one sounds like you?</h2>
-          <div className="mt-8 grid gap-10 sm:mt-12 sm:gap-14 md:grid-cols-2 md:gap-0 md:divide-x md:divide-line">
-            {paths.map((path) => (
-              <div
-                key={path.kind}
-                className="flex flex-col items-start md:first:pr-10 md:last:pl-10 lg:first:pr-16 lg:last:pl-16"
-              >
-                <h3 className="font-display text-xl font-semibold tracking-tight sm:text-2xl">
-                  {path.title}
-                </h3>
-                <p className="mt-2 mb-4 grow text-base leading-relaxed text-ink-soft sm:mt-3 sm:mb-6 sm:text-lg">
-                  {path.intro}
-                </p>
-                <TextLink href={`/services#${path.kind}`}>
-                  {path.kind === "website"
-                    ? "See what a website includes"
-                    : "See what an MVP includes"}
-                </TextLink>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <ServicesOverview>
-        <TextLink href="/services">See our services</TextLink>
-      </ServicesOverview>
-
-      {showWork && (
-        <section className="border-t border-line">
-          <div className={cn(container, "py-14 sm:py-20 lg:py-28")}>
-            <div className="mb-8 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3 sm:mb-12 sm:gap-y-4">
-              <h2 className={heading}>Things we&apos;ve built</h2>
-              <TextLink href="/work">See all our work</TextLink>
+          <div>
+            <h2 className={cn(heading, "max-w-[12ch]")}>
+              {copy["home.cost.title"]}
+            </h2>
+            <p className={cn(lead, "mt-5 max-w-[44ch] text-ink-soft")}>
+              {copy["home.cost.body"]}
+            </p>
+            <div className="mt-7">
+              <TextLink href="/pricing">{copy["home.cost.link"]}</TextLink>
             </div>
-            <ProjectGrid projects={projects.slice(0, 2)} />
           </div>
-        </section>
-      )}
-
-      <section className="border-t border-line">
-        <div className={cn(container, "py-14 sm:py-20 lg:py-28")}>
-          <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3 sm:gap-y-4">
-            <h2 className={heading}>From first message to launch</h2>
-            <TextLink href="/process">See how it goes</TextLink>
-          </div>
-          <ol className="mt-8 grid gap-5 sm:mt-12 sm:grid-cols-2 sm:gap-8 lg:grid-cols-4">
-            {steps.map((step, index) => (
-              <li key={step.title} className="flex gap-4 lg:block">
-                <span className="font-display text-2xl leading-none font-semibold text-accent sm:text-3xl">
-                  {index + 1}
-                </span>
-                <h3 className="font-display text-lg leading-snug font-semibold tracking-tight sm:text-xl lg:mt-4">
-                  {step.title}
-                </h3>
-              </li>
-            ))}
-          </ol>
+          <CostLines />
         </div>
       </section>
 
-      <ContactBand
-        title={
-          <>
-            Let&apos;s build your{" "}
-            <span className="mt-2 block lg:mt-0 lg:inline">
-              <RotatingText
-                texts={thingsWeBuild}
-                label="website or first product"
-              />
+      <section className="bg-canvas-deep">
+        <div className={cn(container, section)}>
+          <div className="mb-12 flex flex-wrap items-end justify-between gap-x-12 gap-y-5 sm:mb-16">
+            <h2 className={heading}>{copy["home.process.title"]}</h2>
+            <TextLink href="/process">{copy["home.process.link"]}</TextLink>
+          </div>
+          <FourBoards />
+          <p className={cn(lead, "mt-16 max-w-[52ch] sm:mt-20")}>
+            {copy["home.team.short"]}{" "}
+            <span className="whitespace-nowrap">
+              <TextLink href="/about">{copy["home.team.link"]}</TextLink>
             </span>
-          </>
-        }
-      />
+          </p>
+        </div>
+      </section>
     </>
   );
 };

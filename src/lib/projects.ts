@@ -1,14 +1,22 @@
 import { cacheLife, cacheTag } from "next/cache";
 
 import { prisma } from "@/lib/prisma";
-import { showReminders } from "@/site";
 
 export const projectsTag = "projects";
 
 const findProjects = () =>
   prisma.project.findMany({
-    orderBy: { createdAt: "desc" },
-    select: { id: true, name: true, summary: true, image: true, url: true },
+    where: { published: true },
+    orderBy: [{ sortOrder: "asc" }, { createdAt: "desc" }],
+    select: {
+      id: true,
+      name: true,
+      summary: true,
+      image: true,
+      imageTwo: true,
+      url: true,
+      kind: true,
+    },
   });
 
 const getProjects = async () => {
@@ -21,8 +29,15 @@ const getProjects = async () => {
 
 export type Project = Awaited<ReturnType<typeof getProjects>>[number];
 
-export const getWork = async () => {
-  const projects = await getProjects();
+// Our own five sites don't need the database, so the page still works when it can't be reached.
+export const getPublishedWork = () =>
+  getProjects().catch((error) => {
+    console.error("Projects not loaded:", error);
+    return [];
+  });
 
-  return { projects, showWork: projects.length > 0 || showReminders };
-};
+export const getClientWork = async () =>
+  (await getPublishedWork()).filter((project) => project.kind === "CLIENT");
+
+export const getSampleWork = async () =>
+  (await getPublishedWork()).filter((project) => project.kind === "SAMPLE");

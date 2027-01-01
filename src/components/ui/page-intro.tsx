@@ -1,6 +1,6 @@
 import { cn } from "cn";
 
-import { container, pageHeading } from "@/components/ui/styles";
+import { container, lead, pageHeading } from "@/components/ui/styles";
 
 type PageIntroProps = {
   title: string;
@@ -12,11 +12,11 @@ export const PageIntro: React.FC<PageIntroProps> = ({ title, children }) => {
     <div
       className={cn(
         container,
-        "pt-8 pb-10 sm:pt-12 sm:pb-16 lg:pt-20 lg:pb-24",
+        "grid gap-6 pt-12 pb-14 sm:pt-20 sm:pb-20 lg:grid-cols-[1.6fr_1fr] lg:items-end lg:gap-16 lg:pt-28 lg:pb-24",
       )}
     >
-      <h1 className={cn(pageHeading, "max-w-4xl")}>{title}</h1>
-      <p className="mt-4 max-w-[54ch] text-[1.0625rem] leading-relaxed text-ink-soft sm:mt-6 sm:text-xl">
+      <h1 className={cn(pageHeading, "max-w-[14ch]")}>{title}</h1>
+      <p className={cn(lead, "max-w-[46ch] text-ink-soft lg:pb-2")}>
         {children}
       </p>
     </div>

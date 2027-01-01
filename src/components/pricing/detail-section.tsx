@@ -1,18 +1,14 @@
 import { cn } from "cn";
 
-import { container, heading } from "@/components/ui/styles";
+import { container, heading, lead, smallHeading } from "@/components/ui/styles";
 
-import type { PricingDetail } from "@/content";
+import type { Detail } from "@/content";
 
-type DetailSectionProps = {
-  title: string;
-  intro: string;
-  details: PricingDetail[];
-};
+type DetailSectionProps = { title: string; body: string; details: Detail[] };
 
 export const DetailSection: React.FC<DetailSectionProps> = ({
   title,
-  intro,
+  body,
   details,
 }) => {
   return (
@@ -20,22 +16,18 @@ export const DetailSection: React.FC<DetailSectionProps> = ({
       <div
         className={cn(
           container,
-          "grid gap-8 py-12 sm:gap-10 sm:py-16 lg:grid-cols-[1fr_1.3fr] lg:gap-20 lg:py-24",
+          "grid gap-9 py-16 sm:py-20 lg:grid-cols-[1fr_1.3fr] lg:gap-20 lg:py-28",
         )}
       >
         <div>
-          <h2 className={heading}>{title}</h2>
-          <p className="mt-3 text-base leading-relaxed text-ink-soft sm:mt-4 sm:text-lg">
-            {intro}
-          </p>
+          <h2 className={cn(heading, "max-w-[12ch]")}>{title}</h2>
+          <p className={cn(lead, "mt-4 max-w-[36ch] text-ink-soft")}>{body}</p>
         </div>
-        <dl className="divide-y divide-line border-y border-line">
+        <dl className="grid gap-x-12 gap-y-9 sm:grid-cols-2">
           {details.map((detail) => (
-            <div key={detail.title} className="py-5 sm:py-6">
-              <dt className="font-display text-lg font-semibold tracking-tight sm:text-xl">
-                {detail.title}
-              </dt>
-              <dd className="mt-1.5 text-base leading-relaxed text-ink-soft sm:text-lg">
+            <div key={detail.title} className="border-t border-line pt-5">
+              <dt className={smallHeading}>{detail.title}</dt>
+              <dd className="mt-2 text-[1.0625rem] leading-relaxed text-ink-soft">
                 {detail.body}
               </dd>
             </div>

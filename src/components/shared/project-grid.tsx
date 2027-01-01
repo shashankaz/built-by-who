@@ -1,37 +1,52 @@
 import Image from "next/image";
 
-import { Reminder } from "@/components/ui/reminder";
+import { smallHeading } from "@/components/ui/styles";
 
 import type { Project } from "@/lib/projects";
-import { showReminders } from "@/site";
 
-type ProjectGridProps = { projects: Project[] };
+type ProjectGridProps = {
+  projects: Project[];
+  label?: string;
+};
 
-export const ProjectGrid: React.FC<ProjectGridProps> = ({ projects }) => {
-  if (projects.length === 0) {
-    return showReminders ? (
-      <div className="grid gap-8 md:grid-cols-2">
-        <Reminder className="aspect-16/10">Add a past project</Reminder>
-        <Reminder className="aspect-16/10">Add a past project</Reminder>
-      </div>
-    ) : null;
-  }
-
+export const ProjectGrid: React.FC<ProjectGridProps> = ({
+  projects,
+  label,
+}) => {
   return (
     <ul className="grid gap-x-8 gap-y-10 sm:gap-y-14 md:grid-cols-2">
       {projects.map((project) => (
         <li key={project.id} className="wrap-anywhere">
-          <div className="relative aspect-16/10 overflow-hidden rounded-xl border border-line bg-canvas-deep">
-            <Image
-              src={project.image}
-              alt={`Screenshot of ${project.name}`}
-              fill
-              unoptimized
-              sizes="(min-width: 768px) 50vw, 100vw"
-              className="object-cover object-top"
-            />
+          <div
+            className={
+              project.imageTwo ? "grid gap-3 sm:grid-cols-2" : undefined
+            }
+          >
+            <div className="relative aspect-16/10 overflow-hidden rounded-[3px] bg-canvas-deep">
+              <Image
+                src={project.image}
+                alt={`Screenshot of ${project.name}`}
+                fill
+                unoptimized
+                sizes="(min-width: 768px) 50vw, 100vw"
+                className="object-cover object-top"
+              />
+            </div>
+            {project.imageTwo && (
+              <div className="relative aspect-16/10 overflow-hidden rounded-[3px] bg-canvas-deep">
+                <Image
+                  src={project.imageTwo}
+                  alt={`Another screenshot of ${project.name}`}
+                  fill
+                  unoptimized
+                  sizes="(min-width: 768px) 25vw, 100vw"
+                  className="object-cover object-top"
+                />
+              </div>
+            )}
           </div>
-          <h3 className="mt-4 font-display text-lg font-semibold tracking-tight sm:mt-5 sm:text-xl">
+          {label && <p className="mt-5 font-semibold">{label}</p>}
+          <h3 className={`${smallHeading} ${label ? "mt-2" : "mt-5"}`}>
             {project.url ? (
               <a
                 href={project.url}
@@ -45,7 +60,7 @@ export const ProjectGrid: React.FC<ProjectGridProps> = ({ projects }) => {
               project.name
             )}
           </h3>
-          <p className="mt-1.5 max-w-[52ch] text-[0.9375rem] leading-relaxed text-ink-soft sm:mt-2 sm:text-base">
+          <p className="mt-1.5 max-w-[52ch] text-[1.0625rem] leading-relaxed text-ink-soft sm:mt-2">
             {project.summary}
           </p>
         </li>

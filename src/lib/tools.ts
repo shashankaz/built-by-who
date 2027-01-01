@@ -1,7 +1,6 @@
 import { cacheLife, cacheTag } from "next/cache";
 
 import { prisma } from "@/lib/prisma";
-import { showReminders } from "@/site";
 
 export const toolsTag = "tools";
 
@@ -26,10 +25,9 @@ const getSavedTools = async () => {
   return findTools().catch(findTools);
 };
 
-export type Tool = Awaited<ReturnType<typeof getSavedTools>>[number];
-
-export const getTools = async () => {
-  const tools = await getSavedTools();
-
-  return { tools, showTools: tools.length > 0 || showReminders };
-};
+// Our own tools don't need the database, so the page still works when it can't be reached.
+export const getTools = () =>
+  getSavedTools().catch((error) => {
+    console.error("Tools not loaded:", error);
+    return [];
+  });
